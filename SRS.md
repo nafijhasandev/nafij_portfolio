@@ -2,7 +2,7 @@
 
 ## Nafij Hasan’s engineering portfolio
 
-Version 1.0 · Owner: Nafij Hasan · Public website · English
+Version 1.1 · Owner: Nafij Hasan · Public website · English
 
 ### 1. Purpose and audience
 
@@ -27,7 +27,7 @@ The site has one scrolling home page, a static page for each featured project, a
 
 | Route | Purpose |
 | --- | --- |
-| `/#home` | Identity, calls to action, workflow illustration |
+| `/#home` | Identity, right-side portrait, calls to action, and workflow dialog |
 | `/#about` | Introduction and working practices |
 | `/#skills` | Grouped skill examples |
 | `/#projects` | Three featured project previews |
@@ -42,7 +42,7 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-01 | Keep the name or monogram and six section links in a sticky header. Indicate the active section and provide a mobile menu. | Follow each link. The heading clears the header, the active indicator follows scrolling, and the mobile menu closes on selection or Escape. |
 | FR-02 | Start in dark mode. Offer a labeled light/dark toggle that remembers the choice when browser storage is available. | Toggle, reload, and navigate to a detail page. The chosen theme remains readable. Blocked storage must leave the control usable. |
 | FR-03 | Use the hero copy below verbatim. Include “Explore My Projects”, “Contact Me”, GitHub and LinkedIn. | The two calls to action reach Projects and Contact. Both profiles match section 2. |
-| FR-04 | Animate the ordered workflow below, label it as an illustration, and provide a text equivalent. | All five stages remain understandable with animation disabled. |
+| FR-04 | Open the animated workflow illustration from the Workflow button at the base of the portrait. Provide a text equivalent. | All five stages remain understandable with motion disabled. The close button and Escape dismiss the dialog and return focus to the trigger. |
 | FR-05 | Present a concise first-person introduction and “How I Work”. Explain curiosity, problem-solving, planning, implementation, human review, tests and iteration. | A reader can distinguish AI assistance from the engineer’s responsibility for delivery. |
 | FR-06 | Group editable chips under Frontend, Backend, Databases, AI Integration, and Development Tools. | All five groups appear. Unverified skills have an explicit sample label and no proficiency meter. |
 | FR-07 | Display the three projects below using distinct local previews, problems, proposed contributions and technology stacks. | Each sample label is visible before opening the card. Each card leads to the correct detail page. |
@@ -52,7 +52,7 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-11 | Invite inquiries about work, collaboration or opportunities. Use a direct email link, GitHub and LinkedIn. | The email link opens a draft addressed to the approved email in a configured mail client. Social links match section 2. |
 | FR-12 | Close with the owner’s name, short role, social profiles and current year. | Verify footer details on both the home and project pages. |
 | FR-13 | Handle unknown project slugs with a missing-page message and return link. | A nonexistent slug cannot be mistaken for a case study. |
-| FR-14 | Display the supplied portrait as a circular profile photo beside the name in the hero. Preserve the source resolution and use a foreground image. | At mobile and desktop widths the face is sharp and the dark area outside the portrait is completely clipped. |
+| FR-14 | Display the original foreground portrait in an arched frame to the right of the hero copy. On phones, place the smaller portrait to the right of the name and role above the headline. | At 360, 768 and 1440 CSS pixels the portrait stays clear of the text. The frame clips the dark margin and the source PNG retains its original dimensions. |
 
 **Hero copy**
 
