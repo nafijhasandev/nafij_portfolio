@@ -43,8 +43,9 @@
   font-size: clamp(3.35rem, 5.12vw, 4.75rem);
   line-height: 1.105;
   margin: 26px 0 24px;
-  letter-spacing: -.059em;
-  font-weight: 780;
+  letter-spacing: -.052em;
+  word-spacing: .045em;
+  font-weight: 755;
 }
 .hero h1 > span { display: block; }
 .accent { color: var(--accent); }

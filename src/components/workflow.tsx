@@ -4,10 +4,10 @@ import "./workflow.css";
 
 const stages = [
   { Icon: Lightbulb, x: 49, y: 76, w: 102 },
-  { Icon: Sparkles, x: 343, y: 25, w: 256 },
-  { Icon: UserRoundCheck, x: 458, y: 226, w: 174 },
+  { Icon: Sparkles, x: 326, y: 25, w: 276 },
+  { Icon: UserRoundCheck, x: 452, y: 226, w: 186 },
   { Icon: FlaskConical, x: 397, y: 477, w: 126 },
-  { Icon: Rocket, x: 14, y: 385, w: 164 },
+  { Icon: Rocket, x: 10, y: 385, w: 174 },
 ];
 const face = "M-164 -12 -23 -91 Q0 -104 23 -91 L164 -12 Q186 0 164 12 L23 91 Q0 104 -23 91 L-164 12 Q-186 0 -164 -12Z";
 const rim = "M-175 0 Q-175 6 -164 12 L-23 91 Q0 104 23 91 L164 12 Q175 6 175 0 V17 Q175 23 164 29 L23 108 Q0 121 -23 108 L-164 29 Q-175 23 -175 17Z";
@@ -107,7 +107,7 @@ export function Workflow() {
           <pattern id="mesh" width="36" height="20" patternUnits="userSpaceOnUse">
             <path d="M0 0 36 20 M36 0 0 20" fill="none" stroke="#99eaff" strokeOpacity=".38" strokeWidth=".8" />
           </pattern>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
             <feGaussianBlur stdDeviation="5" />
           </filter>
           <filter id="aura" x="-60%" y="-110%" width="220%" height="320%">
@@ -119,12 +119,12 @@ export function Workflow() {
         {layers.map(({ y, color }, i) => (
           <g key={y}>
             <Plate index={i} />
-            <g stroke={color} opacity=".8">
+            {i < 2 && <g stroke={color} opacity=".8">
               {[-155,-103,-53,0,53,103,155].map((x) => {
                 const base = y + 93 - Math.abs(x) * .55;
                 return <path key={x} d={`M${317+x} ${base}v-75`} strokeDasharray="2 5" strokeWidth=".9" />;
               })}
-            </g>
+            </g>}
           </g>
         ))}
         <g className="sparkles">
