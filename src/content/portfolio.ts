@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/nafijhasandev",
   linkedin: "https://www.linkedin.com/in/nafij-hasan-131903337/",
   cv: "", // PDF filename in public/, for example "resume.pdf"
-  headline: ["Turning ideas", "into ", "intelligent", ",", "reliable software."],
+  headline: ["Turning ideas ", "into ", "intelligent", ", ", "reliable software."],
   description:
     "I build web applications and AI-powered features with a focus on clean code, thoughtful user experiences, and dependable delivery.",
   about: [

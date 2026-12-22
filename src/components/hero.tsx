@@ -15,8 +15,8 @@ export function Hero() {
             <span className="role">{profile.role}</span> <span>·</span> <span>{profile.experience}</span>
           </div>
           <h1 id="headline">
-            <span>{first} </span>
-            <span>{lead}<span className="spectrum">{highlight}</span>{punctuation} </span>
+            <span>{first}</span>
+            <span>{lead}<span className="spectrum">{highlight}</span>{punctuation}</span>
             <span>{last.slice(0,-1)}<span className="accent">{last.slice(-1)}</span></span>
           </h1>
           <p>{profile.description}</p>

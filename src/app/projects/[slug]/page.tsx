@@ -5,6 +5,7 @@ import { projects, type Project } from "@/content/portfolio";
 import { Preview } from "@/components/preview";
 import { Chips } from "@/components/skills";
 import { webLink } from "@/lib/links";
+import { pageMetadata } from "@/lib/metadata";
 import "./detail.css";
 
 export const dynamicParams = false;
@@ -16,6 +17,10 @@ function getProject(slug: string) {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
   return project;
+}
+
+export async function generateMetadata({ params }: PageProps<"/projects/[slug]">) {
+  return pageMetadata(getProject((await params).slug));
 }
 
 function ProjectLinks({ project }: { project: Project }) {

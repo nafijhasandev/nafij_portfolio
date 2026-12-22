@@ -6,6 +6,9 @@ import { Header } from "@/components/header";
 import { Brand, Socials } from "@/components/identity";
 import { CursorGlow } from "@/components/effects";
 import { profile } from "@/content/portfolio";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata();
 
 const initTheme = `try {
   if (localStorage.getItem('nafij-theme') === 'light') document.documentElement.dataset.theme = 'light'
