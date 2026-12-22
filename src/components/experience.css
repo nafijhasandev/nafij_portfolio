@@ -1,0 +1,16 @@
+.experience-layout { display: grid; grid-template-columns: 40% 1fr; }
+.timeline { border-left: 1px solid var(--stroke); padding: 8px 0 12px; }
+.timeline li { padding-left: 34px; position: relative; }
+.timeline li::before {
+  content: ""; width: 11px; height: 11px; border-radius: 50%;
+  position: absolute; top: 8px; left: -6px; background: var(--accent);
+  box-shadow: 0 0 0 7px var(--panel), 0 0 24px #4ad7ff91;
+}
+.duration { font: 500 .86rem var(--mono); color: var(--accent); }
+.timeline h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); margin: 12px 0; }
+.timeline p { max-width: 56ch; margin-top: 9px; }
+@media (max-width: 800px) {
+  .experience-layout { grid-template-columns: 1fr; gap: 32px; }
+  .timeline { margin-left: 6px; }
+  .timeline li { padding-left: 25px; }
+}

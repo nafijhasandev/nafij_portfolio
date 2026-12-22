@@ -1,0 +1,12 @@
+#contact { background: radial-gradient(ellipse at 50% 110%, #2a85e522, transparent 70%); }
+#contact h2 { font-size: clamp(3rem, 6vw, 5.8rem); }
+#contact .kicker::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+#contact p { margin: 18px 0 32px; max-width: 46ch; text-wrap: balance; font-size: 1.07rem; }
+.email {
+  display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--stroke);
+  font-size: clamp(1rem, 4vw, 1.6rem); color: var(--accent); letter-spacing: -.02em;
+  font-weight: 700; margin-bottom: 23px; padding-block: 6px;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.email:hover { border-color: currentColor; }
+.email svg { flex-shrink: 0; width: 1.1em; }
