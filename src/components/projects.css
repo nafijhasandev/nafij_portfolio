@@ -1,0 +1,33 @@
+.projects-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px); margin-top: 42px;
+}
+.project-card {
+  display: flex; flex-direction: column; height: 100%; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--panel); overflow: hidden;
+  transition: border-color .25s, transform .25s; position: relative;
+}
+.project-copy { padding: clamp(20px, 2vw, 28px); flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.sample { text-transform: uppercase; color: var(--purple); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; }
+.project-card h3 { font-size: clamp(1.26rem, 1.6vw, 1.56rem); margin-top: 12px; }
+.project-card p { margin-top: 14px; font-size: .94rem; line-height: 1.68; }
+.project-card strong { color: var(--subtle); display: block; margin-bottom: 3px; }
+.project-card .chips { padding: 24px 0; margin-top: auto; gap: 6px; }
+.project-card .chips li { padding: 4px 8px; font-size: .7rem; }
+.read-more { color: var(--accent); display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .93rem; }
+.read-more::after { content: ""; position: absolute; inset: 0; }
+.project-card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) {
+  .project-card:hover { border-color: var(--accent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover { transform: translateY(-6px); }
+}
+@media (max-width: 920px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card { display: grid; grid-template-columns: minmax(0, 42%) 1fr; align-items: center; }
+}
+@media (max-width: 680px) {
+  .project-card { display: flex; }
+  .projects-grid { gap: 28px; }
+}
