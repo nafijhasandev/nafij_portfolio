@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #060a14;
+  --panel: #0b1221;
+  --fg: #f4f7ff;
+  --subtle: #ced7ea;
+  --muted: #a6b3c9;
+  --accent: #52e7fd;
+  --purple: #bc9cff;
+  --wash: #92acff0d;
+  --border: #a5c2ff21;
+  --stroke: #bacfff40;
+  --spectrum: linear-gradient(100deg, #4aeaff 3%, #63b4ff 48%, #b78bff 97%);
+  --mono: "IBM Plex Mono", monospace;
+  --header: 82px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f9ff;
+  --panel: #fff;
+  --fg: #0b1933;
+  --subtle: #263857;
+  --muted: #495c76;
+  --accent: #006d83;
+  --purple: #7346b5;
+  --wash: #3059b009;
+  --border: #314c801f;
+  --stroke: #314c8045;
+  --spectrum: linear-gradient(100deg, #00768b, #205ac4, #803fc9);
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+body { background: var(--bg); color: var(--fg); font-family: "Manrope Variable", Arial, sans-serif; }
+::selection { color: #030a17; background: #7ce8ff; }
+button { cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:where(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+main:focus { outline: none; }
+.skip { position: fixed; top: 12px; left: 12px; padding: 12px; z-index: 30; background: var(--panel); }
+.skip:not(:focus) { transform: translateY(-180%); }
+.wrap { width: min(88%, 1280px); margin-inline: auto; }
+p { line-height: 1.75; color: var(--muted); }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2 { letter-spacing: -.052em; font-weight: 800; }
+h2 { font-size: clamp(2.15rem, 3.6vw, 3.35rem); line-height: 1.15; }
+h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 750; letter-spacing: -.03em; }
+.spectrum { background: var(--spectrum); background-clip: text; color: transparent; }
+.section { padding-block: clamp(76px, 8vw, 120px); border-top: 1px solid var(--border); }
+.kicker {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  font: 500 .79rem/1.5 var(--mono);
+  letter-spacing: .12em;
+}
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 12px 23px;
+  border-radius: 11px;
+  background: var(--wash);
+  border: 1px solid var(--stroke);
+  font-size: .97rem;
+  font-weight: 700;
+  transition: border-color .2s, background-color .2s, transform .2s, box-shadow .2s;
+}
+.btn.primary {
+  color: #041222;
+  background: linear-gradient(110deg, #65f0fc, #42d9fa);
+  border-color: #64eafa;
+  box-shadow: 0 6px 28px #17d9ff1c, inset 0 1px #ffffff55;
+  font-weight: 800;
+}
+.socials { gap: 20px; color: var(--subtle); font-size: .92rem; font-weight: 600; }
+.socials a { min-height: 44px; transition: color .2s; }
+.socials a + a::before { content: ""; height: 17px; width: 1px; background: var(--stroke); margin-right: 12px; }
+.socials a svg:last-child { color: var(--muted); }
+.socials a:hover { color: var(--accent); }
+footer { padding-block: 42px; border-top: 1px solid var(--border); }
+.cursor-glow {
+  position: fixed;
+  top: -165px; left: -165px;
+  width: 330px; height: 330px;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #52dfff0e, transparent 72%);
+  transition: opacity .3s;
+  z-index: 25;
+}
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .btn.primary:hover { box-shadow: 0 6px 36px #26dbff40; }
+}
+@media (max-width: 980px) { :root { --header: 70px; } }
+@media (max-width: 600px) {
+  .wrap { width: 89%; }
+  .btn { min-height: 49px; padding: 11px 16px; font-size: .9rem; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cursor-glow { display: none; }
+  .btn:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .spectrum { color: CanvasText; }
+}
