@@ -1,14 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import mark from "@/app/icon.svg";
 
 export function Brand() {
   return (
-    <a href="/#home" className="brand inline-flex items-center gap-2.5">
+    <Link href="/#home" className="brand inline-flex items-center gap-2.5">
       <Image src={mark} alt="" width={36} height={36} unoptimized />
       {profile.name}
-    </a>
+    </Link>
   );
 }
 

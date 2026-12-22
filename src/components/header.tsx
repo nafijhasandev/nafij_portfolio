@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { sections } from "@/content/portfolio";
 import { Brand } from "./identity";
 import "./header.css";
 
-export const themeKey = "nafij-theme";
+const themeKey = "nafij-theme";
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -75,7 +76,7 @@ export function Header() {
             <span className="light-switch"><Sun size={20} /><span className="sr-only">Switch to light theme</span></span>
             <span className="dark-switch"><Moon size={20} /><span className="sr-only">Switch to dark theme</span></span>
           </button>
-          <a className="talk" href="/#contact">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <Link className="talk" href="/#contact">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></Link>
           <button ref={button} className="icon-button menu" type="button"
             aria-label={open ? "Close menu" : "Open menu"} aria-controls="primary" aria-expanded={open}
             onClick={() => setOpen(!open)}>
@@ -85,7 +86,7 @@ export function Header() {
         <nav id="primary" aria-label="Main" data-open={open}>
           {sections.map((name) => {
             const id = name.toLowerCase();
-            return <a key={id} href={"/#" + id} aria-current={current === id ? "location" : undefined}>{name}</a>;
+            return <Link key={id} href={"/#" + id} aria-current={current === id ? "location" : undefined}>{name}</Link>;
           })}
         </nav>
       </div>
