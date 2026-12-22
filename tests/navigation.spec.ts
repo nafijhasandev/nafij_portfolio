@@ -8,8 +8,19 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     const portrait = page.locator("#home").getByRole("img", { name: "Nafij Hasan" });
     await expect(portrait).toBeVisible();
     await expect(portrait).toHaveJSProperty("naturalWidth", 475);
-    await expect(page.locator(".portrait")).toHaveCSS("border-radius", "50%");
-    await expect(page.locator(".portrait")).toHaveCSS("overflow", "hidden");
+    const frame = page.locator(".portrait");
+    await expect(frame).toHaveCSS("overflow", "hidden");
+    await expect(frame).toBeInViewport({ ratio: 1 });
+    const photo = await frame.boundingBox();
+    const identity = await page.locator(".hero-identity").boundingBox();
+    expect(photo!.x).toBeGreaterThan(identity!.x + identity!.width);
+    expect(photo!.height).toBeGreaterThan(photo!.width);
+    if (width >= 760) {
+      const title = await page.locator("#headline").boundingBox();
+      expect(photo!.x).toBeGreaterThan(title!.x + title!.width);
+      expect(photo!.y).toBeLessThan(title!.y + title!.height);
+      expect(photo!.y + photo!.height).toBeGreaterThan(title!.y);
+    }
     await expect(page.locator("h1")).toHaveText("Turning ideas into intelligent, reliable software.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expect(page.locator(".float").first()).toHaveCSS("animation-name", "none");
@@ -38,6 +49,27 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     }
   });
 }
+
+test("the portrait opens the original workflow without leaving home", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Workflow", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Engineering workflow" });
+  await expect(dialog).toBeHidden();
+  await button.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("listitem")).toHaveText([
+    "Idea", "AI-Assisted Development", "Human Review", "Testing", "Deployment",
+  ]);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  await page.setViewportSize({ width: 360, height: 780 });
+  await button.click();
+  await expect(dialog).toBeInViewport({ ratio: 1 });
+  await dialog.getByRole("button", { name: "Close workflow" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL("/");
+});
 
 test("theme selection persists across reloads and project routes", async ({ page }) => {
   await page.goto("/");
