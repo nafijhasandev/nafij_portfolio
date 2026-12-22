@@ -8,14 +8,9 @@
   transition: border-color .25s, transform .25s; position: relative;
 }
 .project-copy { padding: clamp(20px, 2vw, 28px); flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-.sample { text-transform: uppercase; color: var(--purple); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; }
+.project-category { text-transform: uppercase; color: var(--secondary); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; }
 .project-card h3 { font-size: clamp(1.26rem, 1.6vw, 1.56rem); margin-top: 12px; }
-@media (min-width: 921px) {
-  .project-card h3 { min-height: 2.64em; }
-  .project-card h3 + p { min-height: 5.04em; }
-}
 .project-card p { margin-top: 14px; font-size: .94rem; line-height: 1.68; }
-.project-card strong { color: var(--subtle); display: block; margin-bottom: 3px; }
 .project-card .chips { padding: 24px 0; margin-top: auto; gap: 6px; }
 .project-card .chips li { padding: 4px 8px; font-size: .7rem; }
 .read-more { color: var(--accent); display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .93rem; }
@@ -26,6 +21,8 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover { transform: translateY(-6px); }
+  .project-card :is(h3, p) { --lift: 0px; }
+  .read-more::after { z-index: 1; }
 }
 @media (max-width: 920px) {
   .projects-grid { grid-template-columns: 1fr; }

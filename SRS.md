@@ -2,7 +2,7 @@
 
 ## Nafij Hasan’s engineering portfolio
 
-Version 1.2 · Owner: Nafij Hasan · Public website · English
+Version 1.4 · Owner: Nafij Hasan · Public website · English
 
 ### 1. Purpose and audience
 
@@ -15,12 +15,12 @@ Recruiters should be able to identify Nafij’s role and experience, review his 
 | Name | Nafij Hasan |
 | Role | AI-Driven Software Engineer |
 | Experience | 1+ year |
-| Recognition | AI Olympiad · National Round Finalist |
+| Recognition | AI Olympiad Bangladesh · National-level finalist |
 | Public email | [nafijhasan.sh@gmail.com](mailto:nafijhasan.sh@gmail.com) |
 | GitHub | [@nafijhasandev](https://github.com/nafijhasandev) |
 | LinkedIn | [Nafij Hasan](https://www.linkedin.com/in/nafij-hasan-131903337/) |
 
-The supplied experience level is the only employment history claim. The owner supplied the Olympiad recognition without a year or ranking. Employers, dates, verified skill lists, real case studies, project links, a CV, and a production domain have not been supplied. The site must distinguish examples from experience, including on direct visits to project URLs. Do not publish invented outcomes, client names, or metrics.
+Use the supplied work, education, training, leadership and project details. Omit employment and training dates. Keep the overall experience duration and the automatic copyright year. Do not infer a graduation date, a CGPA scale, or an Olympiad prize. Describe The Data Island as the internship employer and Unilever as the team assignment.
 
 ### 3. Scope and navigation
 
@@ -30,9 +30,11 @@ The site has one scrolling home page, a static page for each featured project, a
 | --- | --- |
 | `/#home` | Identity, calls to action and animated coding examples |
 | `/#about` | Introduction, portrait, Olympiad recognition, working practices and workflow dialog |
-| `/#skills` | Grouped skill examples |
-| `/#projects` | Three featured project previews |
-| `/#experience` | Experience level and editable timeline |
+| `/#skills` | Six groups of technical skills |
+| `/#projects` | Four featured project previews |
+| `/#experience` | Work at The Data Island, Phinix Lab and Hypertech |
+| `/#leadership` | Five leadership roles and achievements |
+| `/#education` | Diploma, software development training and BCC certification |
 | `/#contact` | Email and social profiles |
 | `/projects/[slug]` | Project detail with a route back to the project list |
 
@@ -44,18 +46,19 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-02 | Start in dark mode. Offer a labeled light/dark toggle that remembers the choice when browser storage is available. | Toggle, reload, and navigate to a detail page. The chosen theme remains readable. Blocked storage must leave the control usable. |
 | FR-03 | Use the hero copy below verbatim. Include “Explore My Projects”, “Contact Me”, GitHub and LinkedIn. | The two calls to action reach Projects and Contact. Both profiles match section 2. |
 | FR-04 | Open the animated workflow illustration from the Workflow button beside “How I Work” in About. Provide a text equivalent. | All five stages remain understandable with motion disabled. The close button and Escape dismiss the dialog and return focus to the trigger. |
-| FR-05 | Present a concise first-person introduction and “How I Work”. Explain curiosity, problem-solving, planning, implementation, human review, tests and iteration. | A reader can distinguish AI assistance from the engineer’s responsibility for delivery. |
-| FR-06 | Group editable chips under Frontend, Backend, Databases, AI Integration, and Development Tools. | All five groups appear. Unverified skills have an explicit sample label and no proficiency meter. |
-| FR-07 | Display the three projects below using distinct local previews, problems, proposed contributions and technology stacks. | Each sample label is visible before opening the card. Each card leads to the correct detail page. |
-| FR-08 | Give each detail page an overview, intended users, personal contribution, architecture diagram, engineering decisions, AI’s role, challenges, testing approach, and lessons learned. | Open each URL directly. Sample copy uses proposed work and learning goals. A text alternative conveys each diagram’s sequence. |
-| FR-09 | Show source and demo links independently only for configured, valid web URLs. Show a CV download only when a local CV exists. | Empty, invalid or missing targets produce no corresponding control. The owner verifies the destination and permission to share before publication. |
-| FR-10 | Present a timeline with a role covering 1+ year and editable organization, dates, responsibilities and contributions. | Unfilled details are identified as pending. No fabricated entries appear. |
+| FR-05 | Present a first-person introduction and “How I Work”. Explain how Nafij started in web development, builds full-stack applications and is now learning AI engineering. Include Unity 2D, IoT and web penetration testing training. | The introduction connects Bichitro and reflect to the skills described. The process covers planning, implementation, human review, tests and iteration. |
+| FR-06 | Group skills under languages, computer science, web development, AI and data, databases and retrieval, and tools and platforms. | All six groups appear without proficiency meters. |
+| FR-07 | Display the four projects below with local illustrations, summaries and technology stacks. | Each card leads to the correct detail page. |
+| FR-08 | Give each project a summary and contribution. Show an engineering flow, intended users, decisions, challenges, test suggestions and a takeaway for software case studies. Include the AI role for reflect. | Each project opens directly. Smart Residence presents only the supplied contest result and presentation. |
+| FR-09 | Show GitHub source and Google Play links independently for valid URLs. Show a CV download only when a local CV exists. | Three projects link to source code. Only Sliding Puzzle links to Google Play. |
+| FR-10 | Provide work history, leadership and education with internal links below Work experience. | Three roles, five achievements and four educational entries appear without dates. |
 | FR-11 | Invite inquiries about work, collaboration or opportunities. Use a direct email link, GitHub and LinkedIn. | The email link opens a draft addressed to the approved email in a configured mail client. Social links match section 2. |
 | FR-12 | Close with the owner’s name, short role, social profiles and current year. | Verify footer details on both the home and project pages. |
 | FR-13 | Handle unknown project slugs with a missing-page message and return link. | A nonexistent slug cannot be mistaken for a case study. |
 | FR-14 | Show the new 1086 × 1448 JPEG to the right of the About introduction. Stack it below the text on phones. Preserve its aspect ratio and remove the earlier portrait from the site. | The photo appears once in About, without an arched frame. The hero contains no portrait. |
-| FR-15 | Display a looping terminal demo to the right of the hero copy on larger screens and below it on phones. Type the commands and reveal the code and output for each example. | Bash, C++, C# .NET and Python can each be selected. The panel stays the same height as examples change. Pause and resume work. Reduced motion and assistive technology expose complete examples. No commands execute on the site. |
-| FR-16 | Show the owner’s AI Olympiad national-round finalist recognition in About and in the coding demo. | Both locations use the same approved description without an inferred year, score or prize. |
+| FR-15 | Display a looping terminal demo to the right of the hero copy on larger screens and below it on phones. Type the commands and reveal the code and output for each example. | Bash, C++, C# .NET, Python and C can each be selected. The panel stays the same height as examples change. Pause and resume work. Reduced motion and assistive technology expose complete examples. No commands execute on the site. |
+| FR-16 | Display the AI Olympiad Bangladesh national-level finalist recognition in About, the coding demo and Leadership. | All three locations use the same organization and distinction. |
+| FR-17 | Show a fading rainbow cursor trail behind the content in both dark and light modes. Preserve the layout, portrait, hero background and coding panel. | The trail continues across theme changes, curls and fades, ignores touch and reduced motion, and never blocks controls. Browsers without WebGL support use a color-changing glow. |
 
 **Hero copy**
 
@@ -67,27 +70,28 @@ The site has one scrolling home page, a static page for each featured project, a
 
 Idea → AI-Assisted Development → Human Review → Testing → Deployment
 
-**Initial sample projects**
+**Featured projects**
 
 | Title | Slug |
 | --- | --- |
-| AI Knowledge Assistant | `ai-knowledge-assistant` |
-| Full-Stack Task Management Platform | `task-management-platform` |
-| Developer Workflow Automation Tool | `developer-workflow-automation` |
+| reflect | `reflect` |
+| Bichitro Ecommerce | `bichitro-ecommerce` |
+| Sliding Puzzle: Tiles Merge | `sliding-puzzle-tiles-merge` |
+| Smart Residence | `smart-residence` |
 
 ### 5. Quality requirements
 
 | ID | Requirement | Verification |
 | --- | --- | --- |
-| QR-01 | Use deep navy surfaces, cyan and violet accents, subtle gradients, thin borders and restrained glass effects. Use an asymmetric hero and clear typographic hierarchy. | Inspect both themes at 360, 768 and 1440 CSS pixels. No clipped text, overlapping controls or horizontal page scroll. |
+| QR-01 | Use `#0D1321`, `#1D2D44`, `#3E5C76` and `#748CAB` with white text in dark mode and the original `#FDF9FF` background in light mode. Use green syntax highlighting in the coding board. Keep translucent controls, the NH monogram and five softly lit capsules behind the hero. | Inspect both themes at 360, 768 and 1440 CSS pixels. Check the monogram in the header, footer and browser tab. Background shapes drift slowly and respond to mouse movement without obscuring text or intercepting touch input. |
 | QR-02 | Use semantic landmarks, ordered headings, visible focus, accessible names, keyboard navigation and readable contrast. | Navigate using Tab, Shift+Tab, Enter and Escape. Inspect contrast, control names, expanded state, current section and diagram alternatives. |
-| QR-03 | Include a subtle animated background, staggered project reveals, section transitions, hover feedback and a desktop pointer glow. | Reduced motion removes nonessential motion and smooth scrolling. Touch pointers do not trigger cursor effects. Core copy is visible without motion. |
+| QR-03 | Show drifting connected dots behind About. Lift and enlarge headings and paragraphs slightly on mouse hover. Keep the project reveals, section transitions and desktop cursor trail. | The pattern stays within About and leaves links and controls usable. Text hover keeps neighboring content in place. Reduced motion stops the drift and disables hover motion. Touch input does not trigger hover or cursor effects. |
 | QR-04 | Use lightweight local visuals and fonts, size visual containers to avoid layout shifts, and present an accessible loading state when page content is pending. | Inspect direct and in-app navigation. The site needs no third-party image or font service at runtime. |
-| QR-05 | Provide page-specific titles and descriptions, Open Graph data and a share preview. Use the configured production origin when supplied. | Inspect generated metadata for home and detail routes. Ensure sample pages identify themselves in previews. |
+| QR-05 | Provide page-specific titles and descriptions, Open Graph data and a share preview. Use the configured production origin when supplied. | Inspect generated metadata for home and detail routes. Verify the project title and description in previews. |
 | QR-06 | Keep secrets out of client code. Publish only owner-approved contact data. | Review the configuration and rendered links. No form or credentials are needed for email. |
 
 ### 6. Implementation and release
 
 Use Next.js App Router, strict TypeScript, Tailwind CSS, Motion for React and Lucide. Maintain one typed content file at `src/content/portfolio.ts`. Use reusable components, stable packages and a committed npm lockfile. Prefer static generation for the public pages. Keep theme, menu, active-section tracking and animation behavior isolated from the content.
 
-Deliver the runnable source, this specification and a README covering installation, development, sample replacement, optional links and production startup. Run lint, type checking and a production build. Exercise section links, small-screen navigation, theme persistence, reduced motion, project routes and missing optional actions in a browser. Record failed or unavailable checks at handoff. Public deployment and replacing examples with verified work require the owner’s content and hosting choices.
+Deliver the runnable source, this specification and a README covering installation, development, content editing, optional links and production startup. Run lint, type checking and a production build. Exercise section links, small-screen navigation, theme persistence, reduced motion, project routes and missing optional actions in a browser. Record failed or unavailable checks at handoff. Use the owner’s production domain for deployment when supplied.

@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" fill="none">
+  <style>
+    @media (prefers-color-scheme: light) {
+      stop:first-child { stop-color: #1d2d44; }
+      stop:nth-child(2) { stop-color: #3e5c76; }
+    }
+  </style>
   <defs>
-    <linearGradient id="n" x1="4" y1="7" x2="36" y2="33" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#39f4ff"/><stop offset=".49" stop-color="#47b9ff"/><stop offset="1" stop-color="#ae78ff"/>
+    <linearGradient id="nh" x1="2" y1="9" x2="51" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#faf9fd"/><stop offset=".46" stop-color="#b7c3d4"/><stop offset="1" stop-color="#748cab"/>
     </linearGradient>
   </defs>
-  <path fill="url(#n)" d="M2 36V9l8-5 20 20V9l8-5v27l-8 5-20-20v15z"/>
-  <path fill="#2054aa" opacity=".54" d="M2 9l8 7v7zM38 31l-8-7v-7z"/>
+  <g transform="translate(3.5 0) skewX(-8)">
+    <path fill="url(#nh)" d="M3 40V4h8l14 22V4h8v14h11V4h8v36h-8V25H33v15h-8L11 18v22z"/>
+    <path fill="#0d1321" opacity=".38" d="M3 4l8 14v8zM33 40l-8-14v-8z"/>
+  </g>
 </svg>

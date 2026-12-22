@@ -9,10 +9,10 @@ export default function Image() {
   return new ImageResponse(
     <div style={{
       width: "100%", height: "100%", display: "flex", flexDirection: "column",
-      justifyContent: "center", padding: 92, backgroundColor: "#060a14", color: "#f4f7ff",
-      backgroundImage: "radial-gradient(circle at 100% 95%, #402386, #0a2340 35%, #060a14 70%)",
+      justifyContent: "center", padding: 92, backgroundColor: "#0d1321", color: "#faf9fd",
+      backgroundImage: "radial-gradient(circle at 100% 95%, #3e5c76, #1d2d44 35%, #0d1321 70%)",
     }}>
-      <div style={{ display: "flex", color: "#5befff", fontSize: 42, marginBottom: 46 }}>
+      <div style={{ display: "flex", color: "#aebdd0", fontSize: 42, marginBottom: 46 }}>
         {profile.role}
       </div>
       <div style={{ display: "flex", fontSize: 118, fontWeight: 700, letterSpacing: -5 }}>

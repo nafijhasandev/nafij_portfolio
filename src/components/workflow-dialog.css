@@ -8,7 +8,7 @@
   border-radius: 999px;
   border: 1px solid var(--stroke);
   background: var(--panel);
-  box-shadow: 0 5px 24px #060d2633;
+  box-shadow: 0 5px 24px #0d132133;
   color: var(--fg);
   font: 500 .82rem/1.3 var(--mono);
   transition: border-color .2s, color .2s;
@@ -26,7 +26,7 @@
   color: var(--fg);
   border: 1px solid var(--stroke);
 }
-.workflow-dialog::backdrop { background: #010612ba; backdrop-filter: blur(8px); }
+.workflow-dialog::backdrop { background: #0d1321ba; backdrop-filter: blur(8px); }
 .workflow-content { padding: 12px clamp(10px, 3vw, 36px) 26px; }
 .workflow-content .icon-button { display: flex; margin-left: auto; }
 .workflow-content .workflow { width: 100%; margin-inline: auto; isolation: isolate; }

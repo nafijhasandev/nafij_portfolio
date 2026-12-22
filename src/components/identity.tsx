@@ -7,8 +7,8 @@ import mark from "@/app/icon.svg";
 export function Brand() {
   return (
     <Link href="/#home" className="brand inline-flex items-center gap-2.5">
-      <Image src={mark} alt="" width={36} height={36} unoptimized />
-      {profile.name}
+      <Image src={mark} alt="" width={47} height={37} unoptimized />
+      <span>{profile.name}</span>
     </Link>
   );
 }

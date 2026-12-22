@@ -1,10 +1,10 @@
-#skills { background: var(--wash); }
+#skills { background-color: var(--wash); }
 .skills-layout { display: grid; grid-template-columns: 32% 1fr; gap: 8%; }
-.skill-list > div { display: grid; grid-template-columns: 205px 1fr; align-items: center; gap: 12px; }
+.skill-list > div { display: grid; grid-template-columns: 218px 1fr; align-items: center; gap: 12px; }
 .skill-list > div + div { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
 .skill-list h3 { font-size: 1.05rem; letter-spacing: -.01em; }
 .skill-list svg { color: var(--accent); }
-.skill-list > div:nth-child(even) svg { color: var(--purple); }
+.skill-list > div:nth-child(even) svg { color: var(--secondary); }
 .chips li {
   background: var(--wash); color: var(--subtle); border: 1px solid var(--border);
   border-radius: 7px; padding: 6px 10px; font: 500 .775rem/1.5 var(--mono);

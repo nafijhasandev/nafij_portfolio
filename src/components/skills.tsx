@@ -1,9 +1,9 @@
-import { Blocks, BrainCircuit, Database, PanelsTopLeft, Server } from "lucide-react";
+import { Blocks, BrainCircuit, CodeXml, Database, Network, PanelsTopLeft } from "lucide-react";
 import { skills } from "@/content/portfolio";
 import { Reveal } from "./effects";
 import "./skills.css";
 
-const groupIcons = [PanelsTopLeft, Server, Database, BrainCircuit, Blocks];
+const groupIcons = [CodeXml, Network, PanelsTopLeft, BrainCircuit, Database, Blocks];
 
 export function Chips({ items }: { items: string[] }) {
   return <ul className="chips flex flex-wrap gap-2">{items.map(item => <li key={item}>{item}</li>)}</ul>;
@@ -16,10 +16,9 @@ export function Skills() {
         <div>
           <span className="kicker">Skills</span>
           <h2 id="skills-heading">Tools &amp; technologies</h2>
-          {skills.sample && <p className="mt-5 max-w-sm"><strong>Sample skills.</strong> These examples are placeholders until I share my verified toolkit.</p>}
         </div>
         <div className="skill-list">
-          {skills.groups.map(({ title, items }, i) => {
+          {skills.map(({ title, items }, i) => {
             const Icon = groupIcons[i] || Blocks;
             return (
               <div key={title}>

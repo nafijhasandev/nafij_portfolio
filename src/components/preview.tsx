@@ -1,86 +1,104 @@
 import { useId } from "react";
-import { ArrowUp, Check, FileText, Layers, Sparkles, Terminal } from "lucide-react";
+import { Camera, FileText, Headphones, House, ShoppingBag, Sparkles, Watch, Wifi } from "lucide-react";
 import type { Project } from "@/content/portfolio";
 
-const styles = {
-  assistant: { color: "#45e2f6", title: "Knowledge assistant", Icon: Sparkles },
-  board: { color: "#b792ff", title: "Sprint board", Icon: Layers },
-  automation: { color: "#4ae5b7", title: "Release checks", Icon: Terminal },
-};
-
-function Assistant() {
+function Reader() {
   return (
     <>
-      <rect x="130" y="77" width="197" height="26" rx="10" fill="#176483" />
-      <text x="143" y="94" fill="#efffff">Where is the leave policy?</text>
-      <Sparkles x="71" y="116" size={17} color="#55ebf8" />
-      <text x="97" y="129" fill="#effaff">See section 4 of the handbook.</text>
-      <rect x="98" y="140" width="123" height="23" rx="6" fill="#113744" />
-      <FileText x="105" y="145" size={12} color="#5ce2fe" />
-      <text x="122" y="155" fontSize="10" fill="#78efff">Handbook.pdf</text>
-      <rect x="72" y="178" width="255" height="32" rx="9" fill="#111f35" stroke="#2c4353" />
-      <text x="85" y="198" fill="#95a7be" fontSize="11">Ask a question…</text>
-      <circle cx="310" cy="194" r="10" fill="#67eeff" />
-      <ArrowUp x="303" y="187" size={14} color="#162237" />
+      <g transform="translate(77 29) rotate(-6 67 76)">
+        <rect width="134" height="149" rx="10" fill="var(--midnight)" stroke="var(--steel)" />
+        <FileText x="15" y="16" size={24} color="var(--snow)" />
+        <text x="48" y="33" fill="var(--snow)">PDF</text>
+        <path d="M17 54h93M17 65h82M17 76h99M17 126h78" stroke="var(--steel)" strokeWidth="4" />
+        <path d="M17 91h99M17 103h65" stroke="var(--snow)" strokeWidth="6" />
+      </g>
+      <g transform="translate(163 59)">
+        <rect width="160" height="96" fill="var(--navy)" stroke="var(--snow)" rx="13" />
+        <Sparkles x="15" y="13" size={16} color="var(--snow)" />
+        <text x="39" y="26" fill="var(--snow)">reflect</text>
+        <path d="M16 42h123M16 51h93" stroke="var(--steel)" strokeWidth="3" />
+        <rect x="15" y="62" width="80" height="22" rx="6" fill="var(--midnight)" />
+        <text x="25" y="77" fontSize="10" fill="var(--snow)">[1] Source</text>
+      </g>
     </>
   );
 }
 
-function Board() {
-  return ["To do", "In progress", "Review"].map((column, i) => (
-    <g key={column} transform={`translate(${69+i*90} 86)`}>
-      <circle r="3" fill={["#feb27f", "#bb97ff", "#56edda"][i]} />
-      <text x="8" y="4" fontSize="10" fill="#dae5ff">{column}</text>
-      {["Brief", "Spec"].map((item, j) => (
-        <g key={item} transform={`translate(-2 ${15+j*62})`}>
-          <rect width="82" height="54" rx="6" fill={i === 1 ? "#35275c" : "#1b2239"} stroke={i === 1 && !j ? "#c296ff" : "#303751"} />
-          <rect x="8" y="9" width={j ? 27 : 20} height="4" rx="2" fill={["#feb27f", "#bb97ff", "#56edda"][i]} />
-          <path d="M8 23h61M8 30h44" stroke="#74819d" strokeWidth="2.5" />
-          <circle cx="68" cy="43" r="6" fill={["#8493ff","#7f55e8","#3281a1"][(i+j)%3]} />
-        </g>
-      ))}
-    </g>
-  ));
-}
-
-function Automation() {
+function Shop() {
   return (
-    <g fontFamily="var(--mono)">
-      <text x="75" y="95" fill="#e8f5ff"><tspan fill="#52ffd3">$ </tspan>workflow run verify</text>
-      {["Read configuration", "Check types", "Run tests"].map((command, i) => (
-        <g key={command} transform={`translate(75 ${119+i*24})`}>
-          <Check y="-12" size={15} color="#50f4be" />
-          <text x="24" fill="#bbccdf">{command}</text>
+    <g transform="translate(65 37)">
+      <rect width="270" height="134" rx="12" fill="var(--navy)" stroke="var(--steel)" />
+      <ShoppingBag x="16" y="12" size={17} color="var(--snow)" />
+      <text x="42" y="25" fill="var(--snow)">Bichitro</text>
+      <path d="M213 21h40" stroke="var(--steel)" strokeWidth="4" strokeLinecap="round" strokeDasharray="0 9" />
+      {[Headphones, Camera, Watch].map((Icon, i) => (
+        <g key={i} transform={`translate(${16+i*82} 41)`}>
+          <rect width="74" height="58" rx="6" fill={["var(--midnight)", "var(--slate)", "var(--steel)"][i]} />
+          <Icon x="20" y="12" size={34} strokeWidth={1.4} color={i === 2 ? "var(--navy)" : "var(--snow)"} />
+          <path d="M2 71h31" stroke="var(--steel)" strokeWidth="4" />
+          <path d="M59 71h13M65.5 64.5v13" stroke="var(--snow)" strokeWidth="2" />
         </g>
       ))}
-      <text x="75" y="196" fill="#52ffd3">$</text>
-      <rect x="91" y="185" width="7" height="13" fill="#52ffd3" />
     </g>
   );
 }
 
+function Puzzle() {
+  return (
+    <g transform="translate(120 24) rotate(-6 80 80)">
+      <rect width="160" height="160" rx="14" fill="var(--navy)" stroke="var(--steel)" />
+      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 15].map((n, i) => n > 0 && (
+        <g key={n} transform={`translate(${8+i%4*37} ${8+Math.floor(i/4)*37})`}>
+          <rect width="33" height="33" rx="6" fill={n === 15 ? "var(--snow)" : "var(--slate)"} />
+          <text x="16.5" y="22" textAnchor="middle" fontSize="15" fill={n === 15 ? "var(--navy)" : "var(--snow)"}>{n}</text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Residence() {
+  return (
+    <>
+      <path d="M85 59h42l45 45-45 45H85M315 59h-42l-45 45 45 45h42" stroke="var(--steel)" fill="none" strokeWidth="1.5" />
+      {[85,315].map(x => [59,149].map(y => (
+        <g key={x + "-" + y}>
+          <circle cx={x} cy={y} r="12" fill="var(--midnight)" stroke="var(--steel)" />
+          <circle cx={x} cy={y} r="4" fill="var(--snow)" />
+        </g>
+      )))}
+      <circle cx="200" cy="104" r="66" fill="var(--midnight)" stroke="var(--steel)" />
+      <House x="157" y="59" size={86} color="var(--snow)" strokeWidth={1.2} />
+      <rect x="182" y="98" width="36" height="44" fill="var(--midnight)" />
+      <Wifi x="184" y="97" size={32} color="var(--snow)" />
+    </>
+  );
+}
+
+const visuals = {
+  reader: { color: "var(--steel)", Illustration: Reader },
+  shop: { color: "#b7c3d4", Illustration: Shop },
+  puzzle: { color: "var(--snow)", Illustration: Puzzle },
+  residence: { color: "var(--slate)", Illustration: Residence },
+};
+
 export function Preview({ kind }: { kind: Project["preview"] }) {
   const id = useId();
-  const { color, title, Icon } = styles[kind];
+  const { color, Illustration } = visuals[kind];
   return (
-    <svg viewBox="0 0 400 245" className="w-full" aria-hidden="true" fontSize="12" fontWeight="600">
+    <svg viewBox="0 0 400 208" className="w-full" aria-hidden="true" fontSize="12" fontWeight="600">
       <defs>
-        <radialGradient id={id} cx=".6" cy=".76" r=".82">
-          <stop stopColor={color} stopOpacity=".51" />
+        <radialGradient id={id} cx=".55" cy=".63" r=".78">
+          <stop stopColor={color} stopOpacity=".48" />
           <stop offset="1" stopColor={color} stopOpacity=".03" />
         </radialGradient>
       </defs>
-      <rect width="400" height="245" fill="#0b1327" />
-      <rect width="400" height="245" fill={`url(#${id})`} />
-      {[120, 142, 164, 186, 208, 230].map((r) => (
-        <circle key={r} cx="220" cy="160" r={r} stroke={color} fill="none" opacity=".14" />
+      <rect width="400" height="208" fill="var(--navy)" />
+      <rect width="400" height="208" fill={`url(#${id})`} />
+      {[103, 128, 153, 178, 203, 228].map(r => (
+        <circle key={r} cx="200" cy="104" r={r} stroke={color} fill="none" opacity=".14" />
       ))}
-      <rect x="52" y="27" width="296" height="235" rx="13" stroke={color} strokeOpacity=".46" fill="#0a1222" />
-      <Icon x="72" y="39" size={16} color={color} />
-      <text x="97" y="52" fill="white">{title}</text>
-      <path d="M53 66H347" stroke="#283449" />
-      <path d="M305 47h23" stroke="#65738a" strokeWidth="4" strokeLinecap="round" strokeDasharray="0 9" />
-      {kind === "assistant" ? <Assistant /> : kind === "board" ? <Board /> : <Automation />}
+      <Illustration />
     </svg>
   );
 }

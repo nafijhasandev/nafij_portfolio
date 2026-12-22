@@ -20,10 +20,9 @@ export function Projects() {
               <article className="project-card">
                 <Preview kind={project.preview} />
                 <div className="project-copy">
-                  {project.sample && <span className="sample">Sample project</span>}
+                  <span className="project-category">{project.category}</span>
                   <h3>{project.title}</h3>
-                  <p>{project.problem}</p>
-                  <p><strong>{project.sample ? "Proposed contribution" : "My contribution"}</strong> {project.contribution}</p>
+                  <p>{project.summary}</p>
                   <Chips items={project.stack} />
                   <Link className="read-more" href={"/projects/" + project.slug}
                     aria-label={"View project details for " + project.title}>

@@ -2,10 +2,9 @@
 .back { display: inline-flex; align-items: center; gap: 10px; color: var(--subtle); font-weight: 600; }
 .back:hover, .next-project:hover { color: var(--accent); }
 .detail-hero { display: grid; grid-template-columns: 52% 42%; gap: 6%; align-items: center; margin-block: 48px; }
-.detail-hero h1 { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.12; }
+.detail-hero h1 { overflow-wrap: anywhere; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.12; }
 .detail-hero p { font-size: 1.1rem; margin-block: 20px; }
 .detail-hero > svg { border-radius: 18px; border: 1px solid var(--border); }
-.notice { border-radius: 12px; padding: 16px 24px; background: var(--wash); color: var(--purple); margin-bottom: 32px; }
 .detail h2 { font-size: clamp(1.26rem, 2vw, 1.59rem); font-weight: 730; letter-spacing: -.03em; }
 .topic, .architecture { padding-block: 36px; border-bottom: 1px solid var(--border); }
 .topic { display: grid; grid-template-columns: 30% 1fr; gap: 6%; }
@@ -13,7 +12,7 @@
 .architecture ol { display: flex; margin-top: 28px; gap: 16px; }
 .architecture li { display: flex; flex: 1; gap: 16px; align-items: center; }
 .architecture li + li { flex-basis: 37px; }
-.architecture svg { color: var(--purple); flex-shrink: 0; }
+.architecture svg { color: var(--secondary); flex-shrink: 0; }
 .architecture span {
   color: var(--accent); padding: 16px 8px; display: grid; place-items: center;
   font: 500 .9rem/1.5 var(--mono); text-align: center; flex: 1; background: var(--wash);

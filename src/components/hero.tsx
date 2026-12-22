@@ -1,6 +1,7 @@
 import { ArrowDownRight, Mail } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { CodeDemo } from "./code-demo";
+import { HeroBackground } from "./hero-background";
 import { Socials } from "./identity";
 import "./hero.css";
 
@@ -8,7 +9,7 @@ export function Hero() {
   const [first, lead, highlight, punctuation, last] = profile.headline;
   return (
     <section id="home" className="hero" aria-labelledby="headline">
-      <div className="sky" aria-hidden="true" />
+      <HeroBackground />
       <div className="wrap hero-inner">
         <div className="intro">
           <div className="hero-identity">

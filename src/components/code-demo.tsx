@@ -22,7 +22,7 @@ const scripts = codeExamples.map(({ file, command, lines, output }) => {
 
 function SourceLine({ text }: { text: string }) {
   if (text.startsWith("#!")) return <span className="code-comment">{text}</span>;
-  const tokens = text.split(/(\$?"[^"]*"|'[^']*'|#include|\b(?:using|var|int|for|in|do|done|def|return|printf|print|std|Console)\b|\b\d+(?:\.\d+)?\b)/g);
+  const tokens = text.split(/(\$?"[^"]*"|'[^']*'|#include|\b(?:using|var|int|void|for|in|do|done|def|return|printf|print|std|Console)\b|\b\d+(?:\.\d+)?\b)/g);
   return tokens.map((token, i) => {
     if (i % 2 === 0) return token;
     const color = /^[$"']/.test(token) ? "string" : /^\d/.test(token) ? "number" : "keyword";
@@ -80,18 +80,20 @@ export function CodeDemo() {
         <div className="command">whoami</div>
         <div className="reply">{profile.name}</div>
         <div className="code-achievement">{profile.achievement}</div>
-        <div className="command separated">
-          {read.slice(0, position)}{position < read.length && caret}
-        </div>
-        {lines.slice(0, Math.max(0, position - read.length)).map((line, i) => (
-          <div className="source-line" key={i}><SourceLine text={line} /></div>
-        ))}
-        {position >= runStart && (
+        <div className="code-script">
           <div className="command separated">
-            {command.slice(0, position - runStart)}{position < end && caret}
+            {read.slice(0, position)}{position < read.length && caret}
           </div>
-        )}
-        {position === end && <div className="reply">{output}{caret}</div>}
+          {lines.slice(0, Math.max(0, position - read.length)).map((line, i) => (
+            <div className="source-line" key={i}><SourceLine text={line} /></div>
+          ))}
+          {position >= runStart && (
+            <div className="command separated">
+              {command.slice(0, position - runStart)}{position < end && caret}
+            </div>
+          )}
+          {position === end && <div className="reply">{output}{caret}</div>}
+        </div>
       </div>
       <pre className="sr-only"><code>{[read, ...lines, command, output].join("\n")}</code></pre>
 

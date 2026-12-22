@@ -12,9 +12,9 @@ const stages = [
 const face = "M-164 -12 -23 -91 Q0 -104 23 -91 L164 -12 Q186 0 164 12 L23 91 Q0 104 -23 91 L-164 12 Q-186 0 -164 -12Z";
 const rim = "M-175 0 Q-175 6 -164 12 L-23 91 Q0 104 23 91 L164 12 Q175 6 175 0 V17 Q175 23 164 29 L23 108 Q0 121 -23 108 L-164 29 Q-175 23 -175 17Z";
 const layers = [
-  { y: 359, color: "#b378ff", side: "#7330ff", depth: "#28145a" },
-  { y: 287, color: "#6eaeff", side: "#356aff", depth: "#142758" },
-  { y: 215, color: "#6ffaff", side: "#03c6ff", depth: "#06466d" },
+  { y: 359, color: "var(--steel)", side: "var(--slate)", depth: "var(--navy)" },
+  { y: 287, color: "#b7c3d4", side: "var(--steel)", depth: "var(--midnight)" },
+  { y: 215, color: "var(--snow)", side: "var(--steel)", depth: "var(--slate)" },
 ];
 const wiring = [
   "M96 120V163Q96 177 108 184L189 229",
@@ -51,21 +51,21 @@ function Plate({ index }: { index: number }) {
         <path d={face} fill="url(#mesh)" opacity=".48" />
         <path d={face} stroke={color} strokeWidth="1" opacity=".65" transform="scale(.94)" fill="none" />
         <path d={face} stroke={color} strokeWidth="1.5" strokeDasharray="1 5" opacity=".58" transform="scale(.88)" fill="none" />
-        <path d="M-170 7 -23 90 Q0 103 23 90 L170 7" stroke="white" strokeOpacity=".55" fill="none" />
-        <g fill="#e5fbff">
+        <path d="M-170 7 -23 90 Q0 103 23 90 L170 7" stroke="var(--snow)" strokeOpacity=".55" fill="none" />
+        <g fill="var(--snow)">
           {[0,1,2].map((dot) => <circle key={dot} cx={114+dot*9} cy={49-dot*5} r="2.1" />)}
         </g>
         <g transform="translate(-87 64) skewY(29)" fill={color}>
           {Array.from({ length: 14 }, (_, i) => <rect key={i} x={i*3.4} width="1.3" height="6" opacity=".72" />)}
         </g>
         {top && <>
-          <path d={face} transform="scale(.72)" fill="#062c4c" opacity=".6" stroke={color} strokeWidth=".8" />
+          <path d={face} transform="scale(.72)" fill="var(--navy)" opacity=".6" stroke={color} strokeWidth=".8" />
           <path d="M-143 0h26M117 0h26M0 -80v13M0 67v13" stroke={color} opacity=".9" />
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path id="code" d="M-36 -21 -68 0 -36 21 M15 -35 -15 35 M36 -21 68 0 36 21" />
-            <use href="#code" stroke="#00eaff" filter="url(#glow)" strokeWidth="15" />
-            <use href="#code" stroke="#43f4ff" strokeWidth="10" />
-            <use href="#code" stroke="#edffff" strokeWidth="7" />
+            <use href="#code" stroke="var(--steel)" filter="url(#glow)" strokeWidth="15" />
+            <use href="#code" stroke="var(--steel)" strokeWidth="10" />
+            <use href="#code" stroke="var(--snow)" strokeWidth="7" />
           </g>
         </>}
       </g>
@@ -79,17 +79,17 @@ function Traces() {
       {[1,-1].map((direction) => (
         <g key={direction} transform={`translate(317 375) scale(${direction} 1)`}>
           {["M135 12l97 55h73", "M136 23l126 72h30", "M105 56l60 34v19l55 31", "M81 67l32 18v36l53 30", "M166 -18l86 50h39", "M158 -46l62 36 66 -38", "M91 -213l60 -34h67l55 -32", "M130 -195l44 -25h56l42 24", "M178 -83l46 -26v-24l82 -47"].map((d, i) => (
-            <path key={i} d={d} stroke={i < 6 ? "#966bfd" : "#31c9ff"} strokeOpacity=".31" strokeDasharray={i % 3 ? "" : "4 5"} />
+            <path key={i} d={d} stroke={i < 6 ? "var(--steel)" : "var(--accent)"} strokeOpacity=".31" strokeDasharray={i % 3 ? "" : "4 5"} />
           ))}
-          <path d={face} stroke="#9868ff" transform="scale(1.16)" opacity=".4" />
-          <path d={face} stroke="#8868ff" transform="scale(1.32)" strokeDasharray="3 7" opacity=".5" />
+          <path d={face} stroke="var(--steel)" transform="scale(1.16)" opacity=".4" />
+          <path d={face} stroke="var(--steel)" transform="scale(1.32)" strokeDasharray="3 7" opacity=".5" />
           {[[232,67],[220,140],[113,121],[252,32],[285,-48],[218,-247],[174,-220],[224,-133]].map(([x,y]) => (
-            <circle key={x} cx={x} cy={y} r="3" stroke={y < -60 ? "#31c9ff" : "#995bff"} opacity=".8" />
+            <circle key={x} cx={x} cy={y} r="3" stroke={y < -60 ? "var(--accent)" : "var(--steel)"} opacity=".8" />
           ))}
         </g>
       ))}
       {wiring.map((d,i) => (
-        <g key={d} stroke={i <= 2 ? "#42ddff" : "#a978ff"}>
+        <g key={d} stroke={i <= 2 ? "var(--accent)" : "var(--steel)"}>
           <path d={d} strokeOpacity=".68" strokeWidth="1.5" />
           <path d={d} className="signal" strokeWidth="3" strokeLinecap="round" />
         </g>
@@ -105,7 +105,7 @@ export function Workflow() {
       <svg viewBox="0 0 640 560" aria-hidden="true" className="w-full overflow-visible">
         <defs>
           <pattern id="mesh" width="36" height="20" patternUnits="userSpaceOnUse">
-            <path d="M0 0 36 20 M36 0 0 20" fill="none" stroke="#99eaff" strokeOpacity=".38" strokeWidth=".8" />
+            <path d="M0 0 36 20 M36 0 0 20" fill="none" stroke="var(--steel)" strokeOpacity=".38" strokeWidth=".8" />
           </pattern>
           <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
             <feGaussianBlur stdDeviation="5" />
@@ -115,7 +115,7 @@ export function Workflow() {
           </filter>
         </defs>
         <Traces />
-        <ellipse cx="317" cy="398" rx="124" ry="51" fill="#631bfd" opacity=".45" filter="url(#aura)" />
+        <ellipse cx="317" cy="398" rx="124" ry="51" fill="var(--slate)" opacity=".45" filter="url(#aura)" />
         {layers.map(({ y, color }, i) => (
           <g key={y}>
             <Plate index={i} />
@@ -129,7 +129,7 @@ export function Workflow() {
         ))}
         <g className="sparkles">
           {[[99,183],[468,91],[510,287],[124,410],[460,460],[174,127],[551,171],[284,62],[201,339],[320,497],[50,270],[401,375],[564,416],[261,263]].map(([x,y], i) => (
-            <g key={x} transform={`translate(${x} ${y})`} fill={y > 300 ? "#bf81ff" : "#53efff"}>
+            <g key={x} transform={`translate(${x} ${y})`} fill={y > 300 ? "var(--steel)" : "var(--accent)"}>
               <circle r="6" filter="url(#glow)" /><circle r={i % 2 ? 2.4 : 3} />
             </g>
           ))}

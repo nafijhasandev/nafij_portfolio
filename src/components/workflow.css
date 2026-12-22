@@ -1,8 +1,8 @@
 .workflow { position: relative; width: 108%; margin-left: -3%; }
 .workflow::before {
   content: ""; inset: 5% 0 0; position: absolute; z-index: -1;
-  background: radial-gradient(ellipse at 50% 35%, #00c3ff24, transparent 55%),
-    radial-gradient(ellipse at 53% 63%, #6330ed29, transparent 62%);
+  background: radial-gradient(ellipse at 50% 35%, #748cab35, transparent 55%),
+    radial-gradient(ellipse at 53% 63%, #3e5c7644, transparent 62%);
 }
 .workflow figcaption {
   display: flex; align-items: center; justify-content: center;
@@ -12,17 +12,14 @@
 .workflow figcaption::before, .workflow figcaption::after {
   content: ""; height: 1px; width: 28px; background: var(--stroke);
 }
-.stage { color: #5fe8ff; }
-.stage-1, .stage-3, .stage-4 { color: #bd98ff; }
+.stage { color: var(--accent); }
+.stage-1, .stage-3, .stage-4 { color: var(--secondary); }
 .stage-box {
-  fill: #0c182d; stroke: currentColor; stroke-opacity: .45;
-  filter: drop-shadow(0 6px 13px #02091699);
+  fill: var(--bg); stroke: currentColor; stroke-opacity: .45;
+  filter: drop-shadow(0 6px 13px #0d132199);
 }
-.stage text { font-size: 16px; font-weight: 650; fill: #edf5ff; }
-[data-theme="light"] .stage { color: var(--accent); }
-[data-theme="light"] :is(.stage-1,.stage-3,.stage-4) { color: var(--purple); }
-[data-theme="light"] .stage-box { fill: #fbfdff; filter: drop-shadow(0 6px 12px #204b6d20); }
-[data-theme="light"] .stage text { fill: var(--fg); }
+.stage text { font-size: 16px; font-weight: 650; fill: var(--fg); }
+[data-theme="light"] .stage-box { filter: drop-shadow(0 6px 12px #1d2d4420); }
 .signal { stroke-dasharray: 6 220; animation: flow 4s linear infinite; }
 .float { animation: drift 5.4s ease-in-out infinite alternate; }
 .plate-1 { animation-delay: -1.5s; }
