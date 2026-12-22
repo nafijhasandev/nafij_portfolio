@@ -2,7 +2,8 @@ export const sections = ["Home", "About", "Skills", "Projects", "Experience", "C
 
 export const profile = {
   name: "Nafij Hasan",
-  portrait: "/nafij-hasan.png",
+  portrait: "/nafij-hasan.jpg",
+  achievement: "AI Olympiad · National Round Finalist",
   role: "AI-Driven Software Engineer",
   experience: "1+ Year of Experience",
   email: "nafijhasan.sh@gmail.com",
@@ -20,6 +21,73 @@ export const profile = {
 };
 
 export const workflow = ["Idea", "AI-Assisted Development", "Human Review", "Testing", "Deployment"];
+
+type CodeExample = {
+  language: string;
+  file: string;
+  lines: string[];
+  command: string;
+  output: string;
+};
+
+export const codeExamples: CodeExample[] = [
+  {
+    language: "Bash",
+    file: "workflow.sh",
+    lines: [
+      "#!/usr/bin/env bash",
+      "steps=(plan build test deploy)",
+      'for step in "${steps[@]}"; do',
+      "  printf '%s ' \"$step\"",
+      "done",
+    ],
+    command: "bash workflow.sh",
+    output: "plan build test deploy",
+  },
+  {
+    language: "C++",
+    file: "paths.cpp",
+    lines: [
+      "#include <iostream>",
+      "int main() {",
+      "  int paths = 1;",
+      "  for (int i = 0; i < 5; ++i)",
+      "    paths *= 2;",
+      "  std::cout << paths;",
+      "}",
+    ],
+    command: "g++ paths.cpp -o paths && ./paths",
+    output: "32",
+  },
+  {
+    language: "C# .NET",
+    file: "Scores.cs",
+    lines: [
+      "using System;",
+      "using System.Linq;",
+      "",
+      "int[] scores = [4, 9, 7, 8];",
+      "var best = scores.Max();",
+      'Console.WriteLine($"Best: {best}");',
+    ],
+    command: "dotnet run --file Scores.cs",
+    output: "Best: 9",
+  },
+  {
+    language: "Python",
+    file: "predict.py",
+    lines: [
+      "def predict(x):",
+      "    score = 2 * x - 1",
+      "    return int(score > 0)",
+      "",
+      "samples = [0.2, 0.9, 0.7]",
+      "print([predict(x) for x in samples])",
+    ],
+    command: "python predict.py",
+    output: "[0, 1, 1]",
+  },
+];
 
 export const processSteps = [
   { title: "Plan", body: "Define the user’s problem and what a good result looks like." },

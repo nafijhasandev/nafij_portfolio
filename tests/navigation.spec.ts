@@ -1,25 +1,40 @@
 import { expect, test } from "@playwright/test";
+import { codeExamples } from "../src/content/portfolio";
 
 for (const width of [360, 390, 768, 1024, 1440]) {
   test(`home fits a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 860 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const portrait = page.locator("#home").getByRole("img", { name: "Nafij Hasan" });
-    await expect(portrait).toBeVisible();
-    await expect(portrait).toHaveJSProperty("naturalWidth", 475);
-    const frame = page.locator(".portrait");
-    await expect(frame).toHaveCSS("overflow", "hidden");
-    await expect(frame).toBeInViewport({ ratio: 1 });
-    const photo = await frame.boundingBox();
-    const identity = await page.locator(".hero-identity").boundingBox();
-    expect(photo!.x).toBeGreaterThan(identity!.x + identity!.width);
-    expect(photo!.height).toBeGreaterThan(photo!.width);
+    await expect(page.locator("#home img")).toHaveCount(0);
+    const demo = page.getByRole("region", { name: "Coding demo" });
+    const panel = await demo.boundingBox();
+    const title = await page.locator("#headline").boundingBox();
     if (width >= 760) {
-      const title = await page.locator("#headline").boundingBox();
-      expect(photo!.x).toBeGreaterThan(title!.x + title!.width);
-      expect(photo!.y).toBeLessThan(title!.y + title!.height);
-      expect(photo!.y + photo!.height).toBeGreaterThan(title!.y);
+      expect(panel!.x).toBeGreaterThanOrEqual(title!.x + title!.width);
+      expect(panel!.y).toBeLessThan(title!.y + title!.height);
+      expect(panel!.y + panel!.height).toBeGreaterThan(title!.y);
+    } else {
+      expect(panel!.y).toBeGreaterThan(title!.y + title!.height);
+    }
+    await expect(demo.getByRole("button", { name: "Pause coding demo" })).toHaveCount(0);
+    for (const example of codeExamples) {
+      const button = demo.getByRole("button", { name: example.language, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(demo.locator(".source-line")).toHaveText(example.lines);
+      await expect(demo.locator(".reply").last()).toHaveText(example.output);
+      expect((await demo.boundingBox())!.height).toBeCloseTo(panel!.height, 0);
+    }
+    const about = page.locator("#about");
+    const portrait = about.getByRole("img", { name: "Nafij Hasan" });
+    await portrait.scrollIntoViewIfNeeded();
+    await expect(portrait).toHaveAttribute("src", "/nafij-hasan.jpg");
+    await expect(portrait).toHaveJSProperty("naturalWidth", 1086);
+    await expect(about.getByText("AI Olympiad · National Round Finalist")).toBeVisible();
+    if (width >= 760) {
+      const bio = await about.locator(".bio").boundingBox();
+      expect((await portrait.boundingBox())!.x).toBeGreaterThan(bio!.x + bio!.width);
     }
     await expect(page.locator("h1")).toHaveText("Turning ideas into intelligent, reliable software.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -50,9 +65,23 @@ for (const width of [360, 390, 768, 1024, 1440]) {
   });
 }
 
-test("the portrait opens the original workflow without leaving home", async ({ page }) => {
+test("the demo types, pauses, switches languages and resumes", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const button = page.getByRole("button", { name: "Workflow", exact: true });
+  const demo = page.getByRole("region", { name: "Coding demo" });
+  await demo.getByRole("button", { name: "Pause coding demo" }).click();
+  await demo.getByRole("button", { name: "Python" }).click();
+  await expect(demo.locator(".reply").last()).toHaveText("[0, 1, 1]");
+  await demo.getByRole("button", { name: "Resume coding demo" }).click();
+  await demo.getByRole("button", { name: "C++" }).click();
+  await expect(demo.locator(".source-line").first()).toHaveText("#include <iostream>");
+  await expect(demo.locator(".reply").last()).toHaveText("32", { timeout: 8000 });
+  await expect(demo.getByRole("button", { name: "C# .NET" })).toHaveAttribute("aria-pressed", "true", { timeout: 7000 });
+});
+
+test("How I Work opens the original workflow without leaving home", async ({ page }) => {
+  await page.goto("/");
+  const button = page.locator("#about").getByRole("button", { name: "Workflow", exact: true });
   const dialog = page.getByRole("dialog", { name: "Engineering workflow" });
   await expect(dialog).toBeHidden();
   await button.press("Enter");

@@ -31,32 +31,6 @@
   padding-block: clamp(48px, 4.75vw, 86px);
 }
 .hero-name { font-size: clamp(1.4rem, 1.9vw, 1.8rem); font-weight: 750; letter-spacing: -.035em; margin-bottom: 4px; }
-.hero-photo {
-  position: relative;
-  justify-self: center;
-  width: clamp(250px, 25vw, 360px);
-  margin-bottom: 22px;
-  border-radius: 50% 50% 8% 8% / 39% 39% 6.5% 6.5%;
-  background: var(--spectrum);
-  box-shadow: 0 -16px 90px #25ceff1a, 0 28px 100px #8148ff25;
-}
-.hero-photo::before {
-  content: ""; position: absolute; inset: -9px; border-radius: inherit;
-  border: 1px solid var(--stroke); pointer-events: none;
-}
-.portrait {
-  position: relative; border-radius: inherit; overflow: hidden;
-  aspect-ratio: 244 / 310; margin: 2px;
-}
-/* Fit the arch inside the original circular photo, centered at (212.5, 206.5).
-   Its rounded bottom corners keep the dark outer pixels outside the frame. */
-.portrait img {
-  position: absolute; max-width: none; width: calc(100% * 475 / 244); height: auto;
-  left: calc(-100% * 90.5 / 244); top: calc(-100% * 32 / 310);
-}
-.hero-photo .workflow-trigger {
-  position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%);
-}
 .eyebrow {
   display: flex; flex-wrap: wrap; align-items: center; gap: .67em; color: var(--subtle);
   font: 500 clamp(.75rem, .96vw, .88rem)/1.6 var(--mono);
@@ -85,20 +59,15 @@
   .hero-buttons .btn { padding-inline: 13px; font-size: .88rem; gap: 7px; }
 }
 @media (max-width: 759px) {
-  .hero-inner { grid-template-columns: 1fr auto; min-height: auto; }
-  .intro { display: contents; }
-  .hero-identity { grid-area: 1 / 1; }
-  .hero-photo { grid-area: 1 / 2; width: min(30vw, 166px); margin: 0 5px 18px 8px; }
-  .hero-photo::before { inset: -5px; }
-  .hero h1, .intro > p, .hero-buttons, .intro > .socials { grid-column: 1 / -1; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: 38px; }
   .hero h1 { font-size: 9vw; }
   .intro > p { max-width: 520px; }
-  .hero::before, .sky { mask-image: radial-gradient(ellipse 62% 50% at 75% 20%, black, transparent); }
-  .hero { background: radial-gradient(ellipse at 68% 21%, #155cd921, transparent 62%); }
+  .hero::before, .sky { mask-image: radial-gradient(ellipse 85% 65% at 65% 64%, black, transparent); }
+  .hero { background: radial-gradient(ellipse at 68% 62%, #155cd921, transparent 62%); }
 }
 @media (max-width: 600px) {
-  .hero-inner { padding-block: 38px 44px; }
-  .hero h1 { font-size: 9.9vw; line-height: 1.14; margin: 30px 0 20px; }
+  .hero-inner { padding-block: 38px 48px; gap: 26px; }
+  .hero h1 { font-size: 9.9vw; line-height: 1.14; margin: 22px 0 20px; }
   .intro > p { font-size: 1rem; }
   .hero-buttons { gap: 10px; margin: 26px 0 14px; }
   .hero-buttons .btn { font-size: clamp(.78rem, 3.44vw, .93rem); padding: 10px 3.2vw; gap: 6px; }

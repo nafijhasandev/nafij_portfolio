@@ -1,9 +1,7 @@
-import Image from "next/image";
 import { ArrowDownRight, Mail } from "lucide-react";
 import { profile } from "@/content/portfolio";
+import { CodeDemo } from "./code-demo";
 import { Socials } from "./identity";
-import { Workflow } from "./workflow";
-import { WorkflowDialog } from "./workflow-dialog";
 import "./hero.css";
 
 export function Hero() {
@@ -31,12 +29,7 @@ export function Hero() {
           </div>
           <Socials />
         </div>
-        <div className="hero-photo">
-          <div className="portrait">
-            <Image src={profile.portrait} alt={profile.name} width={475} height={485} preload unoptimized />
-          </div>
-          <WorkflowDialog><Workflow /></WorkflowDialog>
-        </div>
+        <CodeDemo />
       </div>
     </section>
   );

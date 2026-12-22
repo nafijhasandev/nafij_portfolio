@@ -2,7 +2,7 @@
 
 ## Nafij Hasan’s engineering portfolio
 
-Version 1.1 · Owner: Nafij Hasan · Public website · English
+Version 1.2 · Owner: Nafij Hasan · Public website · English
 
 ### 1. Purpose and audience
 
@@ -15,11 +15,12 @@ Recruiters should be able to identify Nafij’s role and experience, review his 
 | Name | Nafij Hasan |
 | Role | AI-Driven Software Engineer |
 | Experience | 1+ year |
+| Recognition | AI Olympiad · National Round Finalist |
 | Public email | [nafijhasan.sh@gmail.com](mailto:nafijhasan.sh@gmail.com) |
 | GitHub | [@nafijhasandev](https://github.com/nafijhasandev) |
 | LinkedIn | [Nafij Hasan](https://www.linkedin.com/in/nafij-hasan-131903337/) |
 
-The supplied experience level is the only employment history claim. Employers, dates, achievements, verified skills, real case studies, project links, a CV, and a production domain have not been supplied. The site must distinguish examples from experience, including on direct visits to project URLs. Do not publish invented outcomes, client names, or metrics.
+The supplied experience level is the only employment history claim. The owner supplied the Olympiad recognition without a year or ranking. Employers, dates, verified skill lists, real case studies, project links, a CV, and a production domain have not been supplied. The site must distinguish examples from experience, including on direct visits to project URLs. Do not publish invented outcomes, client names, or metrics.
 
 ### 3. Scope and navigation
 
@@ -27,8 +28,8 @@ The site has one scrolling home page, a static page for each featured project, a
 
 | Route | Purpose |
 | --- | --- |
-| `/#home` | Identity, right-side portrait, calls to action, and workflow dialog |
-| `/#about` | Introduction and working practices |
+| `/#home` | Identity, calls to action and animated coding examples |
+| `/#about` | Introduction, portrait, Olympiad recognition, working practices and workflow dialog |
 | `/#skills` | Grouped skill examples |
 | `/#projects` | Three featured project previews |
 | `/#experience` | Experience level and editable timeline |
@@ -42,7 +43,7 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-01 | Keep the name or monogram and six section links in a sticky header. Indicate the active section and provide a mobile menu. | Follow each link. The heading clears the header, the active indicator follows scrolling, and the mobile menu closes on selection or Escape. |
 | FR-02 | Start in dark mode. Offer a labeled light/dark toggle that remembers the choice when browser storage is available. | Toggle, reload, and navigate to a detail page. The chosen theme remains readable. Blocked storage must leave the control usable. |
 | FR-03 | Use the hero copy below verbatim. Include “Explore My Projects”, “Contact Me”, GitHub and LinkedIn. | The two calls to action reach Projects and Contact. Both profiles match section 2. |
-| FR-04 | Open the animated workflow illustration from the Workflow button at the base of the portrait. Provide a text equivalent. | All five stages remain understandable with motion disabled. The close button and Escape dismiss the dialog and return focus to the trigger. |
+| FR-04 | Open the animated workflow illustration from the Workflow button beside “How I Work” in About. Provide a text equivalent. | All five stages remain understandable with motion disabled. The close button and Escape dismiss the dialog and return focus to the trigger. |
 | FR-05 | Present a concise first-person introduction and “How I Work”. Explain curiosity, problem-solving, planning, implementation, human review, tests and iteration. | A reader can distinguish AI assistance from the engineer’s responsibility for delivery. |
 | FR-06 | Group editable chips under Frontend, Backend, Databases, AI Integration, and Development Tools. | All five groups appear. Unverified skills have an explicit sample label and no proficiency meter. |
 | FR-07 | Display the three projects below using distinct local previews, problems, proposed contributions and technology stacks. | Each sample label is visible before opening the card. Each card leads to the correct detail page. |
@@ -52,7 +53,9 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-11 | Invite inquiries about work, collaboration or opportunities. Use a direct email link, GitHub and LinkedIn. | The email link opens a draft addressed to the approved email in a configured mail client. Social links match section 2. |
 | FR-12 | Close with the owner’s name, short role, social profiles and current year. | Verify footer details on both the home and project pages. |
 | FR-13 | Handle unknown project slugs with a missing-page message and return link. | A nonexistent slug cannot be mistaken for a case study. |
-| FR-14 | Display the original foreground portrait in an arched frame to the right of the hero copy. On phones, place the smaller portrait to the right of the name and role above the headline. | At 360, 768 and 1440 CSS pixels the portrait stays clear of the text. The frame clips the dark margin and the source PNG retains its original dimensions. |
+| FR-14 | Show the new 1086 × 1448 JPEG to the right of the About introduction. Stack it below the text on phones. Preserve its aspect ratio and remove the earlier portrait from the site. | The photo appears once in About, without an arched frame. The hero contains no portrait. |
+| FR-15 | Display a looping terminal demo to the right of the hero copy on larger screens and below it on phones. Type the commands and reveal the code and output for each example. | Bash, C++, C# .NET and Python can each be selected. The panel stays the same height as examples change. Pause and resume work. Reduced motion and assistive technology expose complete examples. No commands execute on the site. |
+| FR-16 | Show the owner’s AI Olympiad national-round finalist recognition in About and in the coding demo. | Both locations use the same approved description without an inferred year, score or prize. |
 
 **Hero copy**
 
