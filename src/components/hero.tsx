@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDownRight, Mail } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { Socials } from "./identity";
@@ -11,8 +12,16 @@ export function Hero() {
       <div className="sky" aria-hidden="true" />
       <div className="wrap hero-inner">
         <div className="intro">
-          <div className="eyebrow">
-            <span className="role">{profile.role}</span> <span>·</span> <span>{profile.experience}</span>
+          <div className="hero-identity">
+            <div className="portrait">
+              <Image src={profile.portrait} alt={profile.name} width={475} height={485} preload unoptimized />
+            </div>
+            <div>
+              <div className="hero-name">{profile.name}</div>
+              <div className="eyebrow">
+                <span className="role">{profile.role}</span> <span>·</span> <span>{profile.experience}</span>
+              </div>
+            </div>
           </div>
           <h1 id="headline">
             <span>{first}</span>

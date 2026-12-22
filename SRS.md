@@ -52,6 +52,7 @@ The site has one scrolling home page, a static page for each featured project, a
 | FR-11 | Invite inquiries about work, collaboration or opportunities. Use a direct email link, GitHub and LinkedIn. | The email link opens a draft addressed to the approved email in a configured mail client. Social links match section 2. |
 | FR-12 | Close with the owner’s name, short role, social profiles and current year. | Verify footer details on both the home and project pages. |
 | FR-13 | Handle unknown project slugs with a missing-page message and return link. | A nonexistent slug cannot be mistaken for a case study. |
+| FR-14 | Display the supplied portrait as a circular profile photo beside the name in the hero. Preserve the source resolution and use a foreground image. | At mobile and desktop widths the face is sharp and the dark area outside the portrait is completely clipped. |
 
 **Hero copy**
 

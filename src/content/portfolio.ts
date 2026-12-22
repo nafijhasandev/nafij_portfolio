@@ -2,6 +2,7 @@ export const sections = ["Home", "About", "Skills", "Projects", "Experience", "C
 
 export const profile = {
   name: "Nafij Hasan",
+  portrait: "/nafij-hasan.png",
   role: "AI-Driven Software Engineer",
   experience: "1+ Year of Experience",
   email: "nafijhasan.sh@gmail.com",

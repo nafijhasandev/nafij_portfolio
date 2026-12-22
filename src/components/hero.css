@@ -28,7 +28,19 @@
   grid-template-columns: 53% 47%;
   align-items: center;
   min-height: clamp(700px, calc(100svh - var(--header)), 910px);
-  padding-block: clamp(72px, 6.2vw, 105px);
+  padding-block: clamp(48px, 4.75vw, 86px);
+}
+.hero-identity { display: flex; align-items: center; gap: 21px; }
+.hero-name { font-size: clamp(1.4rem, 1.9vw, 1.8rem); font-weight: 750; letter-spacing: -.035em; margin-bottom: 4px; }
+.portrait {
+  position: relative; flex: none; border-radius: 50%; overflow: hidden;
+  width: clamp(84px, 7.2vw, 106px); aspect-ratio: 1;
+}
+/* The supplied PNG contains a 355px circle centered at (212.5, 206.5).
+   Show the inner 350px to exclude the dark edge without resampling the source. */
+.portrait img {
+  position: absolute; max-width: none; width: calc(100% * 475 / 350); height: auto;
+  left: calc(-100% * 37.5 / 350); top: calc(-100% * 31.5 / 350);
 }
 .eyebrow {
   display: flex; flex-wrap: wrap; align-items: center; gap: .67em; color: var(--subtle);
@@ -67,8 +79,11 @@
   .hero-buttons .btn { font-size: clamp(.78rem, 3.44vw, .93rem); padding: 10px 3.2vw; gap: 6px; }
   .hero-buttons .btn svg { width: 16px; }
 }
-@media (max-width: 428px) {
-  .eyebrow { align-items: flex-start; flex-direction: column; font-size: .78rem; gap: 3px; }
+@media (max-width: 630px), (min-width: 981px) and (max-width: 1080px) {
+  .hero-identity { gap: 14px; }
+  .eyebrow { align-items: flex-start; flex-direction: column; font-size: clamp(.69rem, 3vw, .79rem); gap: 1px; }
   .eyebrow span:nth-child(2) { display: none; }
-  .eyebrow span:last-child { padding-left: 18px; }
+  .role::before { display: none; }
+  .hero-name { margin: 0; }
+  .portrait { width: clamp(72px, 21vw, 92px); }
 }
