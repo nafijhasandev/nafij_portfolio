@@ -9,8 +9,9 @@ const origin = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_UR
 export function pageMetadata(project?: Project): Metadata {
   const title = project
     ? project.title + " | " + profile.name
-    : profile.name + " | " + profile.role;
-  const description = project?.summary ?? profile.description;
+    : profile.name + " (nafijhasandev) | " + profile.role;
+  const description = project?.summary ??
+    "Nafij Hasan (nafijhasandev), creator of nafij_portfolio. " + profile.description;
   const path = project ? "/projects/" + project.slug : "/";
   const url = origin ? new URL(sitePath(path), origin).href : undefined;
   const image = new URL(sitePath("/opengraph-image.png"), origin || "http://localhost:3000").href;
@@ -19,6 +20,7 @@ export function pageMetadata(project?: Project): Metadata {
     title,
     description,
     authors: [{ name: profile.name }],
+    robots: { index: true, follow: true },
     alternates: url ? { canonical: url } : undefined,
     openGraph: { type: "website", siteName: profile.name, title, description, url,
       images: [{ url: image, width: 1200, height: 630, alt: profile.name }] },

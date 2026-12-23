@@ -7,6 +7,7 @@ import { Brand, Socials } from "@/components/identity";
 import { CursorGlow } from "@/components/effects";
 import { profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata = pageMetadata();
 
@@ -17,7 +18,21 @@ const initTheme = `try {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <head><script dangerouslySetInnerHTML={{ __html: initTheme }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
+        <link rel="sitemap" type="application/xml" href={sitePath("/sitemap.xml")} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Person", name: profile.name, alternateName: "nafijhasandev",
+              url: "https://nafijhasandev.github.io/nafij_portfolio/",
+              jobTitle: "Software Engineer", sameAs: [profile.github, profile.linkedin] },
+            { "@type": "WebSite", name: "Nafij Hasan Portfolio",
+              alternateName: ["nafij_portfolio", "nafijhasandev"],
+              url: "https://nafijhasandev.github.io/nafij_portfolio/" },
+          ],
+        }).replace(/</g, "\\u003c") }} />
+      </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
