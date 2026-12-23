@@ -25,11 +25,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           "@context": "https://schema.org",
           "@graph": [
             { "@type": "Person", name: profile.name, alternateName: ["nafijhasan", "nafijhasandev"],
-              url: "https://nafijhasandev.github.io/nafij_portfolio/",
+              url: "https://nafijhasandev.github.io/",
               jobTitle: "Software Engineer", sameAs: [profile.github, profile.linkedin] },
             { "@type": "WebSite", name: "Nafij Hasan Portfolio",
               alternateName: ["nafij_portfolio", "nafijhasandev", "nafijhasan"],
-              url: "https://nafijhasandev.github.io/nafij_portfolio/" },
+              url: "https://nafijhasandev.github.io/" },
           ],
         }).replace(/</g, "\\u003c") }} />
       </head>

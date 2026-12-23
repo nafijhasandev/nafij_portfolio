@@ -14,8 +14,8 @@ export function pageMetadata(project?: Project): Metadata {
     "Nafij Hasan, also known as nafijhasan and nafijhasandev, creator of nafij_portfolio. " +
     profile.description;
   const path = project ? "/projects/" + project.slug : "/";
-  const url = origin ? new URL(sitePath(path), origin).href : undefined;
-  const image = new URL(sitePath("/opengraph-image.png"), origin || "http://localhost:3000").href;
+  const url = origin ? new URL(path, origin).href : undefined;
+  const image = new URL("/opengraph-image.png", origin || "http://localhost:3000").href;
   return {
     metadataBase: new URL(sitePath("/"), origin || "http://localhost:3000"),
     title,
