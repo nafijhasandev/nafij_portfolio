@@ -1,40 +1,106 @@
+#about { padding-bottom: clamp(21.76px, 2.38vw, 35.36px); }
 .about-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   align-items: center;
-  gap: clamp(48px, 6vw, 84px) 8%;
+  column-gap: 8%;
 }
 .bio p { font-size: 1.08rem; margin-top: 22px; max-width: 56ch; }
 .achievement {
   display: flex; align-items: center; gap: 10px; margin-top: 22px;
-  color: var(--accent); font-size: clamp(.92rem, 1.3vw, 1.08rem); font-weight: 700;
+  color: var(--terminal-green); font-size: clamp(.92rem, 1.3vw, 1.08rem); font-weight: 700;
 }
-.achievement svg { flex: none; }
-.about-portrait {
+.achievement button, .typed-title, .process ol[aria-hidden] { display: none; }
+.about-titles { display: grid; gap: 4px; }
+.about-portrait-frame {
+  position: relative;
   justify-self: center;
   width: min(100%, 340px);
-  height: auto;
   border-radius: 14px;
+  overflow: hidden;
 }
-.process { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 32px; }
+.about-portrait { display: block; width: 100%; height: auto; border-radius: inherit; }
+.portrait-particles {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0;
+}
+.about-portrait-frame[data-particles] .about-portrait { opacity: 0; }
+.about-portrait-frame[data-particles] .portrait-particles { opacity: 1; }
+.process {
+  grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--border);
+  margin-top: clamp(19.04px, 2.04vw, 29.92px); padding-top: 13.6px;
+}
+.process-window { margin-top: 10.88px; }
 .process ol {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px;
-  margin-top: 28px; counter-reset: stage;
+  counter-reset: stage;
 }
-.process li { counter-increment: stage; }
-.process li::before {
-  content: "0" counter(stage); color: var(--accent);
+.process li { counter-increment: stage; font-size: .96rem; line-height: 1.75; color: var(--muted); }
+.process strong { color: var(--fg); }
+.process strong::before {
+  content: counter(stage, decimal-leading-zero); margin-right: 10px; color: var(--accent);
   font: 500 .85rem/1.6 var(--mono);
 }
-.process p { margin-top: 8px; font-size: .96rem; }
-.process strong { color: var(--fg); }
+.process strong::after { content: "."; }
 @media (max-width: 980px) {
   .process ol { grid-template-columns: 1fr; gap: 18px; }
-  .process li { display: flex; gap: 18px; align-items: baseline; }
-  .process p { margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .achievement button {
+    display: grid; place-items: center; flex: none; width: 32px; height: 32px;
+    align-self: flex-start; margin: calc(.75em - 16px) -6px; border-radius: 8px;
+  }
+  .achievement button:is(:hover, :focus-visible) { color: var(--interactive); }
+  .achievement button svg + svg,
+  .achievement button:is(:hover, :focus-visible) svg:first-child:not(:only-child) { display: none; }
+  .achievement button:is(:hover, :focus-visible) svg + svg { display: block; }
+  /* Reserve the longest title's space so typing never shifts the photo or bio. */
+  .achievement[data-paused="false"] .about-titles {
+    font: 500 clamp(.92rem, 1.3vw, 1.08rem)/1.5 var(--mono);
+    padding-right: .4em;
+  }
+  .achievement[data-paused="false"] .about-titles span { grid-area: 1 / 1; opacity: 0; }
+  .achievement[data-paused="false"] .about-titles .typed-title { display: block; opacity: 1; }
+  .typed-title::after {
+    content: ""; border-right: 2px solid currentColor; margin-left: 2px;
+    animation: title-blink 1s step-end infinite;
+  }
+  @keyframes title-blink { 50% { opacity: 0; } }
+
+  .process-window {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+  }
+  .process-track {
+    display: flex; width: max-content; animation: process-scroll 54s linear 1.6s infinite;
+  }
+  .process-window:not([data-visible]) .process-track,
+  .process-window:active .process-track,
+  .process:has(.workflow-trigger:focus-visible) .process-track { animation-play-state: paused; }
+  /* Include the gap in each list so the loop has no visible seam. */
+  .process-track ol, .process-track ol[aria-hidden] {
+    display: flex; align-items: center; gap: 38px; padding-left: 38px;
+  }
+  .process-track li {
+    display: flex; align-items: center; gap: 14px; white-space: nowrap;
+  }
+  .process-track strong {
+    font: 500 .88rem/1.5 var(--mono); padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--wash);
+  }
+  .process-track strong::after { content: none; }
+  @keyframes process-scroll { to { transform: translateX(-50%); } }
+}
+@media (hover: hover) {
+  .process-window:hover .process-track { animation-play-state: paused; }
 }
 @media (max-width: 759px) {
-  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-grid { grid-template-columns: 1fr; }
   .bio p { font-size: 1rem; }
-  .about-portrait { width: min(86%, 340px); }
+  .about-portrait-frame { width: min(86%, 340px); margin-top: 32px; }
+  .process { margin-top: 21.76px; }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .about-portrait-frame[data-particles] .about-portrait { opacity: 1; }
+  .portrait-particles { display: none; }
 }

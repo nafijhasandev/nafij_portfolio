@@ -21,6 +21,7 @@
   --accent: color-mix(in srgb, var(--steel) 55%, var(--snow));
   --secondary: var(--snow);
   --interactive: #ff7878;
+  --terminal-green: #80e6af;
   --wash: #748cab12;
   --border: #748cab3d;
   --stroke: #748cab80;
@@ -39,6 +40,7 @@
   --accent: var(--slate);
   --secondary: var(--midnight);
   --interactive: #b51f32;
+  --terminal-green: #12623e;
   --wash: #3e5c760a;
   --border: #3e5c7633;
   --stroke: #3e5c7666;

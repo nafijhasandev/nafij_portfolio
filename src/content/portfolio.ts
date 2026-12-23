@@ -23,6 +23,8 @@ export const profile = {
   contact: "Have a project in mind, a role to discuss, or an idea for a collaboration? Send me a note.",
 };
 
+export const aboutTitles = ["Software Engineer", profile.achievement, "Full Stack Web Developer"];
+
 export const workflow = ["Idea", "AI-Assisted Development", "Human Review", "Testing", "Deployment"];
 
 type CodeExample = {

@@ -79,6 +79,31 @@ for (const width of [360, 390, 768, 1024, 1440]) {
   });
 }
 
+test("the About portrait scatters near the mouse and restores the original photo", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const frame = page.locator(".about-portrait-frame");
+  const photo = frame.getByRole("img", { name: "Nafij Hasan" });
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toHaveJSProperty("naturalWidth", 1086);
+  await expect(frame).toHaveAttribute("data-particles", "");
+  await expect(frame).not.toHaveAttribute("data-particles", "", { timeout: 6000 });
+  const before = await frame.boundingBox();
+  await frame.hover({ position: { x: 100, y: 120 } });
+  await expect(frame).toHaveAttribute("data-particles", "");
+  await expect(photo).toHaveCSS("opacity", "0");
+  await expect(frame.locator("canvas")).toHaveAttribute("aria-hidden", "true");
+  expect(await frame.boundingBox()).toEqual(before);
+  await page.mouse.move(4, 90);
+  await expect(frame).not.toHaveAttribute("data-particles", "", { timeout: 6000 });
+  await expect(photo).toHaveCSS("opacity", "1");
+  await frame.hover();
+  await expect(frame).toHaveAttribute("data-particles", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(frame).not.toHaveAttribute("data-particles", "");
+  await expect(photo).toHaveCSS("opacity", "1");
+});
+
 test("headings and paragraphs lift on hover without reflowing the page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");

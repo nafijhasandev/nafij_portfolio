@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Pause, Play, Terminal } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { codeExamples, profile } from "@/content/portfolio";
 import "./code-demo.css";
 
@@ -11,6 +11,17 @@ function listenForMotionPreference(update: () => void) {
   media.addEventListener("change", update);
   return () => media.removeEventListener("change", update);
 }
+
+const intro = "whoami";
+const banner = [
+  " _   _        __ _  _    _   _",
+  "| \\ | | __ _ / _(_)(_)  | | | | __ _ ___  __ _ _ __",
+  "|  \\| |/ _` | |_| || |  | |_| |/ _` / __|/ _` | '_ \\",
+  "| |\\  | (_| |  _| || |  |  _  | (_| \\__ \\ (_| | | | |",
+  "|_| \\_|\\__,_|_| |_|/ |  |_| |_|\\__,_|___/\\__,_|_| |_|",
+  "                 |__/",
+].join("\n");
+const stack = codeExamples.map(example => example.language).join(" · ");
 
 const scripts = codeExamples.map(({ file, command, lines, output }) => {
   const read = "cat " + file;
@@ -36,7 +47,8 @@ export function CodeDemo() {
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [{ index, step }, setFrame] = useState({ index: 0, step: scripts[0].read.length + 2 });
+  // Negative steps type the one-time introduction before the examples loop.
+  const [{ index, step }, setFrame] = useState({ index: 0, step: -intro.length });
   const script = scripts[index];
   const { read, command, lines, output, runStart, end } = script;
   const position = reduced ? end : step;
@@ -52,7 +64,7 @@ export function CodeDemo() {
     if (!visible || paused || reduced) return;
     const finished = step === end;
     const reading = step >= read.length && step < runStart;
-    const delay = finished ? 4200 : reading || step === end - 1 ? 320 : 55;
+    const delay = finished ? 4200 : reading || step === end - 1 ? 320 : step < 0 ? 85 : 55;
     const timer = window.setTimeout(() => {
       setFrame(finished
         ? { index: (index + 1) % scripts.length, step: 0 }
@@ -65,9 +77,8 @@ export function CodeDemo() {
   return (
     <section ref={root} className="code-demo" aria-label="Coding demo">
       <div className="code-toolbar">
-        <Terminal aria-hidden="true" size={19} />
-        <span>{profile.name.split(" ")[0].toLowerCase()}<span className="code-host">@portfolio</span>:~</span>
-        <span className="demo-label">Code demo</span>
+        <span className="terminal-lights" aria-hidden="true"><i /><i /><i /></span>
+        <span className="code-host">{profile.name.split(" ")[0].toLowerCase()}@portfolio ~</span>
         {!reduced && (
           <button type="button" className="icon-button" aria-label={paused ? "Resume coding demo" : "Pause coding demo"}
             onClick={() => setPaused(!paused)}>
@@ -77,12 +88,20 @@ export function CodeDemo() {
       </div>
 
       <div className="code-body" aria-hidden="true" data-playing={!paused && !reduced}>
-        <div className="command">whoami</div>
-        <div className="reply">{profile.name}</div>
-        <div className="code-achievement">{profile.achievement}</div>
-        <div className="code-script">
+        <div className="command">
+          {position < 0 ? <>{intro.slice(0, intro.length + position)}{caret}</> : intro}
+        </div>
+        <div className="terminal-profile" data-ready={position >= 0}>
+          <pre className="terminal-banner">{banner}</pre>
+          <dl>
+            <dt>Role</dt><dd>{profile.role}</dd>
+            <dt>Stack</dt><dd>{stack}</dd>
+            <dt>Honor</dt><dd>{profile.achievement}</dd>
+          </dl>
+        </div>
+        <div className="code-script" data-ready={position >= 0}>
           <div className="command separated">
-            {read.slice(0, position)}{position < read.length && caret}
+            {read.slice(0, Math.max(0, position))}{position < read.length && caret}
           </div>
           {lines.slice(0, Math.max(0, position - read.length)).map((line, i) => (
             <div className="source-line" key={i}><SourceLine text={line} /></div>
@@ -95,7 +114,8 @@ export function CodeDemo() {
           {position === end && <div className="reply">{output}{caret}</div>}
         </div>
       </div>
-      <pre className="sr-only"><code>{[read, ...lines, command, output].join("\n")}</code></pre>
+      <pre className="sr-only"><code>{[intro, profile.name, profile.role, stack, profile.achievement,
+        read, ...lines, command, output].join("\n")}</code></pre>
 
       <div className="code-languages" role="group" aria-label="Example language">
         {codeExamples.map(({ language }, i) => (
