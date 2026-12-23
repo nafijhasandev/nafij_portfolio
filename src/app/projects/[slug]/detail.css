@@ -1,6 +1,5 @@
 .detail { max-width: 1120px; padding-block: clamp(36px, 4vw, 65px) 88px; }
 .back { display: inline-flex; align-items: center; gap: 10px; color: var(--subtle); font-weight: 600; }
-.back:hover, .next-project:hover { color: var(--accent); }
 .detail-hero { display: grid; grid-template-columns: 52% 42%; gap: 6%; align-items: center; margin-block: 48px; }
 .detail-hero h1 { overflow-wrap: anywhere; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.12; }
 .detail-hero p { font-size: 1.1rem; margin-block: 20px; }

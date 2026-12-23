@@ -120,6 +120,37 @@ test("hero particles drift, follow mouse movement and reset for reduced motion",
   await expect.poll(horizontalShift).toBe("");
 });
 
+test("section backgrounds respect motion preferences and only light up under the mouse", async ({ page }) => {
+  await page.goto("/");
+  for (const selector of ["#skills .skill-shapes", "#skills .skill-orbits", "#projects .pattern-grid",
+    "#experience .pattern-dots", "#contact .contact-network"]) {
+    const layer = page.locator(selector);
+    await expect(layer).toHaveAttribute("aria-hidden", "true");
+    await expect(layer).toHaveCSS("pointer-events", "none");
+  }
+  const ring = page.locator(".tech-ring").first();
+  const contact = page.locator(".contact-network svg").first();
+  await expect(ring).toHaveCSS("animation-name", "none");
+  await expect(contact).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(ring).toHaveCSS("animation-name", "tech-spin");
+  await expect(contact).toHaveCSS("animation-name", "network-drift");
+  for (const id of ["projects", "experience"]) {
+    const section = page.locator("#" + id);
+    const layer = section.locator(".section-pattern");
+    await section.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
+    await page.mouse.move(95, 165, { steps: 3 });
+    await expect(layer).toHaveAttribute("data-lit", "");
+    await page.mouse.move(5, 8);
+    await expect(layer).not.toHaveAttribute("data-lit", "");
+  }
+  await page.mouse.move(120, 185);
+  const dots = page.locator("#experience .pattern-dots");
+  await expect(dots).toHaveAttribute("data-lit", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(dots).not.toHaveAttribute("data-lit", "");
+});
+
 test("touch screens keep scrolling independent of the background", async ({ browser }) => {
   const page = await browser.newPage({ hasTouch: true, reducedMotion: "no-preference", viewport: { width: 390, height: 844 } });
   await page.goto("/");
@@ -130,6 +161,8 @@ test("touch screens keep scrolling independent of the background", async ({ brow
   await expect(scene).not.toHaveAttribute("style", /--pointer/);
   await page.getByRole("button", { name: "C", exact: true }).tap();
   await expect(page.locator(".reply").last()).toHaveText("55");
+  await page.locator("#experience-heading").tap();
+  await expect(page.locator("#experience .pattern-dots")).not.toHaveAttribute("data-lit", "");
   await expect(page.locator(".cursor-ink")).toBeHidden();
   await page.getByRole("button", { name: "Switch to light theme" }).tap();
   await expect(page.locator(".cursor-ink")).toBeHidden();
@@ -188,6 +221,31 @@ test("theme selection persists across reloads and project routes", async ({ page
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("navigation and social links use the theme’s red on hover and keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  const navigation = page.getByRole("navigation", { name: "Main" });
+  const about = navigation.getByRole("link", { name: "About" });
+  for (const red of ["rgb(255, 120, 120)", "rgb(181, 31, 50)"]) {
+    await about.hover();
+    await expect(about).toHaveCSS("color", red);
+    await navigation.getByRole("link", { name: "Home" }).focus();
+    await page.keyboard.press("Tab");
+    await page.mouse.move(1, 1);
+    await expect(about).toBeFocused();
+    await expect(about).toHaveCSS("color", red);
+    await expect(about).toHaveCSS("outline-color", red);
+    for (const area of ["#home", "#contact", "footer"]) {
+      for (const link of await page.locator(area + " .socials a").all()) {
+        await link.hover();
+        await expect(link).toHaveCSS("color", red);
+        await expect(link.locator("svg").first()).toHaveCSS("fill", red);
+        await expect(link.locator("svg").last()).toHaveCSS("color", red);
+      }
+    }
+    await page.locator(".theme").click();
+  }
 });
 
 test("contact and profile links match the public identity", async ({ page }) => {

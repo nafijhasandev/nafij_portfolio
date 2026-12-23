@@ -15,9 +15,9 @@
 .project-card .chips li { padding: 4px 8px; font-size: .7rem; }
 .read-more { color: var(--accent); display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .93rem; }
 .read-more::after { content: ""; position: absolute; inset: 0; }
-.project-card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-card:focus-within { outline: 2px solid var(--interactive); outline-offset: 3px; }
 @media (hover: hover) {
-  .project-card:hover { border-color: var(--accent); }
+  .project-card:hover { border-color: var(--interactive); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover { transform: translateY(-6px); }

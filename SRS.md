@@ -2,7 +2,7 @@
 
 ## Nafij Hasan’s engineering portfolio
 
-Version 1.4 · Owner: Nafij Hasan · Public website · English
+Version 1.5 · Owner: Nafij Hasan · Public website · English
 
 ### 1. Purpose and audience
 
@@ -84,11 +84,12 @@ Idea → AI-Assisted Development → Human Review → Testing → Deployment
 | ID | Requirement | Verification |
 | --- | --- | --- |
 | QR-01 | Use `#0D1321`, `#1D2D44`, `#3E5C76` and `#748CAB` with white text in dark mode and the original `#FDF9FF` background in light mode. Use green syntax highlighting in the coding board. Keep translucent controls, the NH monogram and five softly lit capsules behind the hero. | Inspect both themes at 360, 768 and 1440 CSS pixels. Check the monogram in the header, footer and browser tab. Background shapes drift slowly and respond to mouse movement without obscuring text or intercepting touch input. |
-| QR-02 | Use semantic landmarks, ordered headings, visible focus, accessible names, keyboard navigation and readable contrast. | Navigate using Tab, Shift+Tab, Enter and Escape. Inspect contrast, control names, expanded state, current section and diagram alternatives. |
-| QR-03 | Show drifting connected dots behind About. Lift and enlarge headings and paragraphs slightly on mouse hover. Keep the project reveals, section transitions and desktop cursor trail. | The pattern stays within About and leaves links and controls usable. Text hover keeps neighboring content in place. Reduced motion stops the drift and disables hover motion. Touch input does not trigger hover or cursor effects. |
+| QR-02 | Use semantic landmarks, ordered headings, visible focus, accessible names, keyboard navigation and readable contrast. Navigation and social links turn red on hover and keyboard focus. | Navigate using Tab, Shift+Tab, Enter and Escape. Check link text, icons and focus outlines in both themes. Inspect control names, expanded state, current section and diagram alternatives. |
+| QR-03 | Lift and enlarge headings and paragraphs slightly on mouse hover. Keep the project reveals, section transitions and desktop cursor trail. | Text hover keeps neighboring content in place. Reduced motion disables hover motion. Touch input does not trigger hover or cursor effects. |
 | QR-04 | Use lightweight local visuals and fonts, size visual containers to avoid layout shifts, and present an accessible loading state when page content is pending. | Inspect direct and in-app navigation. The site needs no third-party image or font service at runtime. |
 | QR-05 | Provide page-specific titles and descriptions, Open Graph data and a share preview. Use the configured production origin when supplied. | Inspect generated metadata for home and detail routes. Verify the project title and description in previews. |
 | QR-06 | Keep secrets out of client code. Publish only owner-approved contact data. | Review the configuration and rendered links. No form or credentials are needed for email. |
+| QR-07 | Use connected dots and lines in About and Contact, orbiting labels and floating shapes in Skills, a square grid in Projects and a dotted grid throughout Experience. Keep the full skills list stationary. | Check both themes on mobile and desktop. Decorative layers stay behind content and are hidden from screen readers. Only a mouse highlights nearby grid cells and dots. Reduced motion keeps the backgrounds still. |
 
 ### 6. Implementation and release
 

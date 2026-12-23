@@ -8,5 +8,5 @@
   font-weight: 700; margin-bottom: 23px; padding-block: 6px;
   max-width: 100%; overflow-wrap: anywhere;
 }
-.email:hover { border-color: currentColor; }
+.email:is(:hover, :focus-visible) { border-color: currentColor; }
 .email svg { flex-shrink: 0; width: 1.1em; }

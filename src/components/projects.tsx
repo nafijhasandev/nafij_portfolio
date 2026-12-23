@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/portfolio";
 import { Preview } from "./preview";
+import { SectionPattern } from "./section-pattern";
 import { Reveal } from "./effects";
 import { Chips } from "./skills";
 import "./projects.css";
@@ -9,6 +10,7 @@ import "./projects.css";
 export function Projects() {
   return (
     <section className="section" id="projects" aria-labelledby="projects-heading">
+      <SectionPattern kind="grid" />
       <div className="wrap">
         <Reveal>
           <span className="kicker">Portfolio</span>

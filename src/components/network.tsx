@@ -1,4 +1,6 @@
-// Each cluster keeps its aspect ratio as the About content reflows.
+import "./network.css";
+
+// Each cluster keeps its aspect ratio as the content reflows.
 const mesh = [
   {
     points: [[4, 52], [69, 96], [141, 42], [196, 28], [165, 118], [240, 164], [277, 81], [343, 95], [82, 213]],
@@ -17,10 +19,11 @@ const mesh = [
   },
 ];
 
-export function AboutNetwork() {
+export function Network({ variant }: { variant: "about" | "contact" }) {
+  const clusters = variant === "about" ? [0, 1, 2, 1, 0, 2, 1] : [1, 2, 0, 1];
   return (
-    <div className="about-network" aria-hidden="true">
-      {[0, 1, 2, 1, 0, 2, 1].map((pattern, i) => {
+    <div className={"network " + variant + "-network"} aria-hidden="true">
+      {clusters.map((pattern, i) => {
         const { points, lines, highlight } = mesh[pattern];
         return (
           <svg key={i} viewBox="0 0 360 220" fill="none" stroke="currentColor">

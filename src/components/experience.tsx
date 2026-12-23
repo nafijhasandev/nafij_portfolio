@@ -1,12 +1,14 @@
 import { ArrowDown, Award } from "lucide-react";
 import { achievements, education, experience } from "@/content/portfolio";
 import { Reveal } from "./effects";
+import { SectionPattern } from "./section-pattern";
 import "./experience.css";
 
 export function Experience() {
   return (
     <>
       <section className="section" id="experience" aria-labelledby="experience-heading">
+        <SectionPattern kind="dots" />
         <Reveal className="wrap experience-layout">
           <div>
             <span className="kicker">Career</span>
@@ -28,6 +30,7 @@ export function Experience() {
         </Reveal>
       </section>
       <section className="section" id="leadership" aria-labelledby="leadership-heading">
+        <SectionPattern kind="dots" />
         <Reveal className="wrap experience-layout">
           <div>
             <span className="kicker">Community</span>
@@ -44,6 +47,7 @@ export function Experience() {
         </Reveal>
       </section>
       <section className="section" id="education" aria-labelledby="education-heading">
+        <SectionPattern kind="dots" />
         <Reveal className="wrap experience-layout">
           <div>
             <span className="kicker">Qualifications</span>

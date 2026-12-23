@@ -1,4 +1,59 @@
-#skills { background-color: var(--wash); }
+#skills { overflow: clip; background-color: var(--wash); }
+.skill-shapes {
+  position: absolute; inset: -24px; z-index: -1; pointer-events: none;
+  width: calc(100% + 48px); height: calc(100% + 48px);
+  color: var(--steel);
+  background:
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) center / 64px 64px,
+    linear-gradient(var(--border) 1px, transparent 1px) center / 64px 64px;
+  mask-image: linear-gradient(90deg, #0008, #0006 32%, #0001 43% 93%, #0006);
+}
+.skill-shapes rect {
+  animation: geometry-float 14s ease-in-out infinite alternate;
+}
+@keyframes geometry-float {
+  from { translate: -12px 8px; }
+  to { translate: 12px -8px; }
+}
+.skill-orbits {
+  position: relative; display: grid; place-items: center; pointer-events: none;
+  width: min(100%, 340px); aspect-ratio: 1; margin-top: 28px;
+  container-type: inline-size;
+  background: radial-gradient(circle, #748cab24, transparent 68%);
+}
+.orbit-center {
+  display: grid; place-items: center; width: 18%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--panel); color: var(--fg);
+  border: 1px solid var(--stroke); box-shadow: 0 0 32px #748cab40, inset 0 0 16px #748cab1c;
+}
+.orbit-center svg { width: 52%; height: auto; }
+.tech-ring, .skill-orbits::before {
+  position: absolute; inset: 10%; border-radius: 50%;
+  border: 1px solid var(--stroke);
+  animation: tech-spin 42s linear infinite;
+}
+.skill-orbits::before {
+  content: ""; inset: 20%; border-color: var(--border);
+  background: radial-gradient(circle at 50% 2%, var(--steel) 3px, transparent 4px);
+  animation-duration: 20s;
+}
+.tech-ring:last-child { inset: 30%; animation-duration: 29s; animation-direction: reverse; }
+.tech-ring span {
+  position: absolute;
+  left: calc(50% + 50% * cos(var(--angle)));
+  top: calc(50% + 50% * sin(var(--angle)));
+  translate: -50% -50%;
+  white-space: nowrap; font: 500 3.55cqi/1.5 var(--mono);
+  padding: .65cqi 2.5cqi; border-radius: 99px;
+  background: var(--panel); border: 1px solid var(--stroke); color: var(--fg);
+  box-shadow: 0 3px 12px #0d132120;
+  /* Counter-rotate each label at its ring's speed to keep it upright. */
+  animation: inherit; animation-direction: reverse;
+}
+.tech-ring:last-child span { animation-direction: normal; }
+.tech-ring span:nth-child(3n + 1) { background: var(--slate); color: var(--snow); }
+.tech-ring span:nth-child(3n + 2) { background: var(--subtle); color: var(--bg); }
+@keyframes tech-spin { to { rotate: 360deg; } }
 .skills-layout { display: grid; grid-template-columns: 32% 1fr; gap: 8%; }
 .skill-list > div { display: grid; grid-template-columns: 218px 1fr; align-items: center; gap: 12px; }
 .skill-list > div + div { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
@@ -10,4 +65,11 @@
   border-radius: 7px; padding: 6px 10px; font: 500 .775rem/1.5 var(--mono);
 }
 @media (max-width: 1060px) { .skill-list > div { grid-template-columns: 1fr; } }
-@media (max-width: 800px) { .skills-layout { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 800px) {
+  .skills-layout { grid-template-columns: 1fr; gap: 36px; }
+  .skill-orbits { width: min(100%, 280px); margin: 24px auto 0; }
+  .skill-shapes { mask-image: linear-gradient(#0008, #0006 28%, #0001 44%); }
+}
+@media (forced-colors: active) {
+  .skill-orbits, .skill-shapes { display: none; }
+}

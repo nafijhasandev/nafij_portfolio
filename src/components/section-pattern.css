@@ -1,0 +1,44 @@
+.section-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 75px, black calc(100% - 75px), transparent);
+}
+.section-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.section-pattern[data-lit]::after { opacity: 1; }
+.pattern-grid {
+  --cell: clamp(48px, 5.8vw, 96px);
+  --line: color-mix(in srgb, var(--steel) 17%, transparent);
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center top / var(--cell) var(--cell),
+    linear-gradient(var(--line) 1px, transparent 1px) center top / var(--cell) var(--cell),
+    radial-gradient(ellipse at 74% 70%, #748cab18, transparent 54%);
+}
+.pattern-grid::after {
+  background: radial-gradient(circle 220px at var(--x) var(--y), #748cab45, transparent);
+}
+.pattern-dots {
+  background:
+    radial-gradient(circle, var(--stroke) 1px, transparent 1.4px) center / 30px 30px,
+    radial-gradient(ellipse at 15% 75%, #748cab1c, transparent 42%);
+  mask-image: linear-gradient(100deg, black 12%, #0004 55% 86%, #000b);
+}
+.pattern-dots::after {
+  background: radial-gradient(circle 190px at var(--x) var(--y), var(--fg), transparent);
+  mask: radial-gradient(circle, black 1.45px, transparent 1.8px) center / 30px 30px;
+}
+@media (max-width: 860px) {
+  .pattern-dots {
+    mask-image: linear-gradient(black, #0005 250px, #0004 85%, #000a);
+  }
+}
+@media (forced-colors: active) {
+  .section-pattern { display: none; }
+}

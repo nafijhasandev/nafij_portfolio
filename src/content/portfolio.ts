@@ -125,6 +125,11 @@ export const skills = [
   { title: "Tools & platforms", items: ["Unity", "DOTween", "Microsoft Excel"] },
 ];
 
+export const skillOrbits = [
+  ["Python", "FastAPI", "Unity", "Next.js", "MySQL", "React.js"],
+  ["C++", "C#", "CSS"],
+];
+
 export const experience = [
   {
     organization: "The Data Island",

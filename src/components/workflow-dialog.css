@@ -14,7 +14,11 @@
   transition: border-color .2s, color .2s;
 }
 .workflow-trigger svg { color: var(--accent); }
-.workflow-trigger:hover { border-color: var(--accent); color: var(--accent); }
+.workflow-trigger:is(:hover, :focus-visible) {
+  --accent: var(--interactive);
+  border-color: var(--interactive);
+  color: var(--interactive);
+}
 .workflow-dialog {
   width: min(94vw, 690px, 98dvh);
   max-width: none;

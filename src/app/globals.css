@@ -20,6 +20,7 @@
   --muted: color-mix(in srgb, var(--steel) 48%, var(--snow));
   --accent: color-mix(in srgb, var(--steel) 55%, var(--snow));
   --secondary: var(--snow);
+  --interactive: #ff7878;
   --wash: #748cab12;
   --border: #748cab3d;
   --stroke: #748cab80;
@@ -37,6 +38,7 @@
   --muted: color-mix(in srgb, var(--slate) 78%, var(--midnight));
   --accent: var(--slate);
   --secondary: var(--midnight);
+  --interactive: #b51f32;
   --wash: #3e5c760a;
   --border: #3e5c7633;
   --stroke: #3e5c7666;
@@ -48,7 +50,9 @@ body { background: var(--bg); color: var(--fg); font-family: "Manrope Variable",
 ::selection { color: var(--bg); background: var(--fg); }
 button { cursor: pointer; }
 a, button { -webkit-tap-highlight-color: transparent; }
-:where(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+:where(a, button, summary):focus-visible { outline: 2px solid var(--interactive); outline-offset: 4px; }
+a { transition: color .2s; }
+a:is(:hover, :focus-visible) { color: var(--interactive); --accent: var(--interactive); }
 main:focus { outline: none; }
 .skip { position: fixed; top: 12px; left: 12px; padding: 12px; z-index: 30; background: var(--panel); }
 .skip:not(:focus) { transform: translateY(-180%); }
@@ -60,6 +64,8 @@ h2 { font-size: clamp(2.15rem, 3.6vw, 3.35rem); line-height: 1.15; }
 h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 750; letter-spacing: -.03em; }
 .spectrum { background: var(--spectrum); background-clip: text; color: transparent; }
 .section {
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(76px, 8vw, 120px);
   border-top: 1px solid var(--border);
   background-image: radial-gradient(ellipse 34% 60% at var(--glow-x, 90%) 42%, var(--wash), transparent);
@@ -88,7 +94,7 @@ h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 750; letter-spacing: -.
   border: 1px solid var(--stroke);
   font-size: .97rem;
   font-weight: 700;
-  transition: border-color .2s, background-color .2s, transform .2s, box-shadow .2s;
+  transition: color .2s, border-color .2s, background-color .2s, transform .2s, box-shadow .2s;
 }
 .btn.primary {
   color: var(--bg);
@@ -97,11 +103,16 @@ h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 750; letter-spacing: -.
   box-shadow: 0 6px 28px #3e5c7633, inset 0 1px #ffffff55;
   font-weight: 800;
 }
-.socials { gap: 20px; color: var(--subtle); font-size: .92rem; font-weight: 600; }
-.socials a { min-height: 44px; transition: color .2s; }
-.socials a + a::before { content: ""; height: 17px; width: 1px; background: var(--stroke); margin-right: 12px; }
-.socials a svg:last-child { color: var(--muted); }
-.socials a:hover { color: var(--accent); }
+.btn:is(:hover, :focus-visible) { border-color: var(--interactive); }
+.btn.primary:is(:hover, :focus-visible) {
+  color: var(--bg);
+  background: var(--interactive);
+  box-shadow: 0 6px 28px color-mix(in srgb, var(--interactive) 22%, transparent);
+}
+.socials { gap: 32px; color: var(--subtle); font-size: .92rem; font-weight: 600; }
+.socials a { min-height: 44px; position: relative; border-radius: 7px; }
+.socials a + a::before { content: ""; position: absolute; left: -16px; height: 17px; width: 1px; background: var(--stroke); }
+.socials a:not(:hover, :focus-visible) svg:last-child { color: var(--muted); }
 footer { padding-block: 42px; border-top: 1px solid var(--border); }
 .cursor-ink, .cursor-glow {
   display: none;
@@ -122,8 +133,7 @@ footer { padding-block: 42px; border-top: 1px solid var(--border); }
   transition: opacity .3s;
 }
 @media (hover: hover) {
-  .btn:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .btn.primary:hover { box-shadow: 0 6px 36px #748cab55; }
+  .btn:hover { transform: translateY(-3px); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   main :is(h1, h2, h3, p, .hero-name, .eyebrow, .achievement) {

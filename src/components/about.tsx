@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Trophy } from "lucide-react";
 import { processSteps, profile } from "@/content/portfolio";
-import { AboutNetwork } from "./about-network";
+import { Network } from "./network";
 import { Reveal } from "./effects";
 import { Workflow } from "./workflow";
 import { WorkflowDialog } from "./workflow-dialog";
@@ -10,7 +10,7 @@ import "./about.css";
 export function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-heading">
-      <AboutNetwork />
+      <Network variant="about" />
       <Reveal className="wrap about-grid">
         <div className="bio">
           <span className="kicker">About me</span>
