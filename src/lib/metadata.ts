@@ -11,7 +11,8 @@ export function pageMetadata(project?: Project): Metadata {
     ? project.title + " | " + profile.name
     : profile.name + " (nafijhasandev) | " + profile.role;
   const description = project?.summary ??
-    "Nafij Hasan (nafijhasandev), creator of nafij_portfolio. " + profile.description;
+    "Nafij Hasan, also known as nafijhasan and nafijhasandev, creator of nafij_portfolio. " +
+    profile.description;
   const path = project ? "/projects/" + project.slug : "/";
   const url = origin ? new URL(sitePath(path), origin).href : undefined;
   const image = new URL(sitePath("/opengraph-image.png"), origin || "http://localhost:3000").href;

@@ -24,11 +24,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Person", name: profile.name, alternateName: "nafijhasandev",
+            { "@type": "Person", name: profile.name, alternateName: ["nafijhasan", "nafijhasandev"],
               url: "https://nafijhasandev.github.io/nafij_portfolio/",
               jobTitle: "Software Engineer", sameAs: [profile.github, profile.linkedin] },
             { "@type": "WebSite", name: "Nafij Hasan Portfolio",
-              alternateName: ["nafij_portfolio", "nafijhasandev"],
+              alternateName: ["nafij_portfolio", "nafijhasandev", "nafijhasan"],
               url: "https://nafijhasandev.github.io/nafij_portfolio/" },
           ],
         }).replace(/</g, "\\u003c") }} />
