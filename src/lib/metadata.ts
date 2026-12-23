@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { profile, type Project } from "@/content/portfolio";
+import { sitePath } from "./site-path";
 
 const origin = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -11,14 +12,16 @@ export function pageMetadata(project?: Project): Metadata {
     : profile.name + " | " + profile.role;
   const description = project?.summary ?? profile.description;
   const path = project ? "/projects/" + project.slug : "/";
-  const url = origin ? new URL(path, origin) : undefined;
+  const url = origin ? new URL(sitePath(path), origin).href : undefined;
+  const image = new URL(sitePath("/opengraph-image.png"), origin || "http://localhost:3000").href;
   return {
-    metadataBase: new URL(origin || "http://localhost:3000"),
+    metadataBase: new URL(sitePath("/"), origin || "http://localhost:3000"),
     title,
     description,
     authors: [{ name: profile.name }],
     alternates: url ? { canonical: url } : undefined,
-    openGraph: { type: "website", siteName: profile.name, title, description, url },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { type: "website", siteName: profile.name, title, description, url,
+      images: [{ url: image, width: 1200, height: 630, alt: profile.name }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

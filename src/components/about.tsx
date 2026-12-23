@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { sitePath } from "@/lib/site-path";
 import { Portrait } from "./portrait";
 import { profile } from "@/content/portfolio";
 import { AboutTitles, ProcessTicker } from "./about-motion";
@@ -20,7 +21,7 @@ export function About() {
           {profile.about.map((text) => <p key={text}>{text}</p>)}
         </div>
         <Portrait>
-          <Image className="about-portrait" src={profile.portrait} alt={profile.name}
+          <Image className="about-portrait" src={sitePath(profile.portrait)} alt={profile.name}
             width={1086} height={1448} unoptimized />
         </Portrait>
         <ProcessTicker>

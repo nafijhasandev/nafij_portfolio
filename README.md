@@ -49,4 +49,6 @@ npm start
 
 The tests start a temporary production server on port 3133. To use an existing Chrome installation in PowerShell, set `$env:BROWSER_CHANNEL = "chrome"` before `npm test` and skip the Chromium install. The tests cover the profile, navigation, projects, external link visibility, cursor effects, themes, coding demo and workflow dialog.
 
-For a public deployment, set `SITE_URL` to the full production origin before building. The metadata also supports `VERCEL_PROJECT_PRODUCTION_URL`. Without either value, local previews use localhost for share images and omit canonical URLs. Keep private values out of the public content file.
+The public site is hosted at [nafijhasandev.github.io/nafij_portfolio](https://nafijhasandev.github.io/nafij_portfolio/). The Pages workflow publishes a static export whenever `main` changes. It sets `GITHUB_PAGES=true` and `SITE_URL=https://nafijhasandev.github.io`. The repository prefix is configured in `next.config.ts`, with public file URLs built by `sitePath`. This Next.js version writes the static export to the configured directory, `.next-pages/`. Local development and regular builds continue to use root URLs.
+
+For other deployments, set `SITE_URL` to the production origin. The metadata also supports `VERCEL_PROJECT_PRODUCTION_URL`. Without either value, local previews use localhost for share images and omit canonical URLs. Keep private values out of the public content file.
